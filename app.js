@@ -41,7 +41,9 @@ async function loadLang() { S.acts = await getJSON(`data/${S.lang}/acts.json`); 
   try { S.yori = await getJSON(`data/${S.lang}/yorimichi.json`); } catch (e) { S.yori = null; } }
 async function init() {
   try { S.langs = (await getJSON('data/langs.json')).langs; } catch (e) {}
-  restore(); if (!S.langs.includes(S.lang)) S.lang = 'ja';
+  restore();
+  try { const ql = new URLSearchParams(location.search).get('lang'); if (ql) S.lang = ql; } catch (e) {}   // ?lang=zh from the static /zh/ page
+  if (!S.langs.includes(S.lang)) S.lang = 'ja';
   await loadLang();
   document.documentElement.lang = S.lang === 'zh' ? 'zh-Hant' : 'ja';
   if (S.progress == null) return showStart();
