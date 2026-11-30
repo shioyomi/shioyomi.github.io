@@ -1,0 +1,25 @@
+name: 内容の誤り・ご意見 ／ 內容錯誤・意見
+description: 読み違い、引用の誤り、見落とした台詞など ／ 讀錯、引用錯誤、漏掉的台詞等
+labels: ["feedback"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: どのページ・どの記述か ／ 哪一頁、哪一段
+      description: 例：1-7 のハイライト「…」、人物考察 今汐 の項目 2 ／ 例：1-7 的重點「…」、角色考察 今汐 第 2 項
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 内容 ／ 內容
+      description: どこがどう違うと思うか、または意見 ／ 你認為哪裡有問題，或你的意見
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 根拠になる台詞（あれば） ／ 作為依據的台詞（如果有）
+      description: 任務名・場面・台詞など。わかる範囲で大丈夫です ／ 任務名稱、場景、台詞等，知道多少寫多少就好
+    validations:
+      required: false
