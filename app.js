@@ -439,7 +439,8 @@ addEventListener('scroll', e => { if (canHover && !qPinned && !(e.target.closest
 function moreModal(c, id) {
   const mo = c.more[id]; if (!mo) return;
   const d = document.createElement('div'); d.className = 'modal-bg';
-  const body = `<h3>${badge(mo.confidence)}${esc(mo.title)}</h3>${mo.summary ? `<div class="lead">${rich(mo.summary, mo.evidence)}</div>` : ''}<div class="reason">${mo.paragraphs.map(p => para(p, mo.evidence)).join('')}</div>` +
+  const figAfter = j => (mo.figs || []).filter(f => f.after === j).map(f => { const cap = f[S.lang] || f.ja; return `<figure class="rfig"><img src="${esc(f.src)}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`; }).join('');
+  const body = `<h3>${badge(mo.confidence)}${esc(mo.title)}</h3>${mo.summary ? `<div class="lead">${rich(mo.summary, mo.evidence)}</div>` : ''}<div class="reason">${mo.paragraphs.map((p, j) => para(p, mo.evidence) + figAfter(j)).join('')}</div>` +
     evFold(`<div class="evs">${(mo.evidence || []).map((e, k) => `<button class="ev" data-k="${k}">${esc(e.label || e.ref)}</button>`).join('')}</div>`);
   d.innerHTML = `<div class="modal wide">${mo.reveal > S.progress ? `<details class="spoil"><summary>${T('spoil')}</summary>${body}</details>` : body}<div class="btns"><button class="primary" id="mclose">${T('close')}</button></div></div>`;
   d.onclick = e => { if (e.target === d) { closeTip(); d.remove(); } };
