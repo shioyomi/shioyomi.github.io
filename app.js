@@ -10,6 +10,7 @@ const UI = {
         line: '本文', ctx: '前後の文脈', jaFallback: '', fail: '読み込みに失敗しました', mt: '',
         ppl: '人物考察', pplTitle: '人物考察（この進度まで）', tabPlay: '主要人物', tabOther: 'その他の人物', bio: '人物の歩み（本文の整理）', anN: '考察', noAn: 'この人物の考察はまだありません。', back: '← 幕に戻る', spoil: 'この先は、現在の進度より後の内容を含む可能性があります（クリックで開く）', more: '推理を読む', charPage: '人物ページを開く', noChars: 'この進度ではまだ表示できる人物がいません。', since: ' から', loading: '読み込み中…', analysis: '考察', offMain: '本編では未登場（活動・地域任務など）', evN: '根拠を見る',
         ess: '章のことば', essTitle: '章のことば', essRead: '編者の読み', essHow: 'この読みについて', essSrc: '出典', essEv: '根拠の台詞', about: 'このサイトについて', yori: '寄り道', yoriEv: 'ゲームの中の根拠', yoriSrc: '出典', yoriAll: 'すべて', yoriNone: 'まだ読めるカードがありません。', yoriLocked: 'この先の物語に、あと {n} 枚あります。', yoriRel: 'あわせて読む：', top: 'ページの先頭へ',
+        rov: '漂泊者は何者か', rvRover: '漂泊者', rvLeader: '残星組織', rvIntroHint: '左が漂泊者、右が残星組織の流れ。印を押すと、その側が開きます。', rvLocked: 'この先の物語に、あと {n} 項目あります。', rvNone: 'この進度では、まだ並べられる項目がありません。',
         credit: '企画・監修：橘なるもの ／ 解析・執筆：Claude（Anthropic）。非公式のファンサイトです。ゲーム本文の著作権は Kuro Games に帰属します。' },
   zh: { site: '鳴潮 劇情解析', arc: '今州篇', intro: '依據遊戲文本引用的劇情解析。選擇遊戲進度後，只會顯示到該幕為止的內容。', where: '你玩到哪裡了？',
         lang: '語言', read: '以這個進度閱讀', later: '之後可以在上方變更進度', index: '索引', setp: '變更進度', locked: '尚未遊玩的幕（點擊以更新進度）',
@@ -21,6 +22,7 @@ const UI = {
         line: '遊戲文本', ctx: '前後文', jaFallback: '（此句沒有官方中文對照，顯示日文原句）', fail: '載入失敗', mt: '說明文字為機器翻譯（日文版為原稿），遊戲台詞為官方中文版。',
         ppl: '人物考察', pplTitle: '人物考察（到目前進度）', tabPlay: '主要人物', tabOther: '其他人物', bio: '人物經歷（文本整理）', anN: '考察', noAn: '這個人物還沒有考察。', back: '← 回到劇情', spoil: '以下內容可能含有目前進度之後的劇透（點擊展開）', more: '閱讀推理', charPage: '開啟人物頁面', noChars: '這個進度還沒有可以顯示的人物。', since: ' 起', loading: '載入中…', analysis: '考察', offMain: '主線未登場（活動、地區任務等）', evN: '查看根據',
         ess: '章之語', essTitle: '章之語', essRead: '編者的解讀', essHow: '關於這個解讀', essSrc: '出處', essEv: '依據的台詞', about: '關於本站', yori: '繞個路', yoriEv: '遊戲裡的依據', yoriSrc: '出處', yoriAll: '全部', yoriNone: '目前還沒有可以閱讀的卡片。', yoriLocked: '後面的劇情裡，還有 {n} 張。', yoriRel: '接著讀：', top: '回到頁首',
+        rov: '漂泊者是誰', rvRover: '漂泊者', rvLeader: '殘星會', rvIntroHint: '左邊是漂泊者，右邊是殘星會。點哪一邊的標記，哪一邊就展開。', rvLocked: '後面的劇情裡，還有 {n} 項。', rvNone: '這個進度還沒有可以排上的項目。',
         credit: '企劃・監修：橘なるもの ／ 解析・撰寫：Claude（Anthropic）。非官方粉絲網站，遊戲文本版權屬於 Kuro Games。' } };
 const T = k => (UI[S.lang] || UI.ja)[k];
 // evidence chips: up to two stay in view; more fold under one line so reading isn't interrupted
@@ -38,7 +40,8 @@ function restore() { try { const o = JSON.parse(localStorage.getItem('wuwa_site'
 async function loadLang() { S.acts = await getJSON(`data/${S.lang}/acts.json`); S.chars = await getJSON(`data/${S.lang}/characters.json`); S.bundles = {}; S.cpages = {};
   try { S.cidx = await getJSON(`data/${S.lang}/chars.json`); } catch (e) { S.cidx = []; }
   try { S.essays = await getJSON(`data/${S.lang}/essays.json`); } catch (e) { S.essays = null; }
-  try { S.yori = await getJSON(`data/${S.lang}/yorimichi.json`); } catch (e) { S.yori = null; } }
+  try { S.yori = await getJSON(`data/${S.lang}/yorimichi.json`); } catch (e) { S.yori = null; }
+  try { S.rover = await getJSON(`data/${S.lang}/rover.json`); } catch (e) { S.rover = null; } }
 async function init() {
   try { S.langs = (await getJSON('data/langs.json')).langs; } catch (e) {}
   restore();
@@ -115,6 +118,7 @@ function render() {
       <a href="#" id="ppl">${T('ppl')}</a>
       ${S.essays ? `<a href="#" id="ess">${T('ess')}</a>` : ''}
       ${S.yori ? `<a href="#" id="yori">${T('yori')}</a>` : ''}
+      ${S.rover ? `<a href="#" id="rov">${T('rov')}</a>` : ''}
       <a href="#" id="idx">${T('index')}</a>
       ${S.langs.length > 1 ? `<a href="#" id="lng">${S.lang === 'zh' ? '日本語' : '中文'}</a>` : ''}
       <a href="#" id="setp">${T('setp')}</a>
@@ -131,19 +135,23 @@ function render() {
   dr('ppl', () => showCharList());
   dr('ess', () => showEssays());
   dr('yori', () => showYori());
+  dr('rov', () => showRover());
   dr('idx', () => push({ type: 'index', id: 'index', label: T('index') }, true));
   dr('lng', async () => { S.lang = S.lang === 'zh' ? 'ja' : 'zh'; S.panels = []; save(); await loadLang(); await loadBundles(); document.documentElement.lang = S.lang === 'zh' ? 'zh-Hant' : 'ja'; render(); });
-  renderAct(); renderPanels();
+  setView('act'); renderAct(); renderPanels();
 }
 /* side menu (☰) */
 function openDrawer() { app.querySelector('#drawer').hidden = false; app.querySelector('#drawer-bg').hidden = false; app.querySelector('#hamb').setAttribute('aria-expanded', 'true'); }
 function closeDrawer() { const d = app.querySelector('#drawer'); if (!d) return; d.hidden = true; app.querySelector('#drawer-bg').hidden = true; app.querySelector('#hamb').setAttribute('aria-expanded', 'false'); }
 /* browser history: act <-> character page / list / essays, so "back" returns to the place being read (scroll included) */
 function leave() { try { history.replaceState(Object.assign({ v: 'act', cur: S.cur }, history.state || {}, { y: scrollY }), ''); } catch (e) {} }
-function navTo(st) { leave(); try { history.pushState(st, ''); } catch (e) {} }
+function navTo(st) { leave(); try { history.pushState(st, ''); } catch (e) {} setView(st.v); }
+/* the arc / act bar belongs to the story pages only (user 2026-12-12): other views hide it and the header shrinks */
+function setView(v) { document.documentElement.dataset.view = v || 'act'; const h = app.querySelector('header'); if (h) document.documentElement.style.setProperty('--hh', h.offsetHeight + 'px'); }
 const goBack = () => (history.state && history.state.v !== 'act' && history.length > 1) ? history.back() : go(S.cur);
 addEventListener('popstate', e => {
   const st = e.state; if (!st || !app.querySelector('#page')) return;
+  setView(st.v);
   closeDrawer(); closeTip();
   if (st.v === 'act') { S.cur = st.cur; S.openArc = null; S.panels = []; fold(); renderAct(); renderPanels(); renderBar(); requestAnimationFrame(() => scrollTo(0, st.y || 0)); }
   else if (st.v === 'char') showCharPage(st.name, st.k, true, st.y);
@@ -151,6 +159,7 @@ addEventListener('popstate', e => {
   else if (st.v === 'ess') showEssays(true, st.y);
   else if (st.v === 'yori') showYori(st.tag, true, st.y);
   else if (st.v === 'yorid') showYoriCard(st.id, true, st.y);
+  else if (st.v === 'rover') showRover(true, st.y, st.f);
 });
 /* progress bar: one group per arc (篇); only one arc shows its acts, the others fold into a single button */
 const arcGroups = () => { const g = []; S.acts.forEach((a, i) => { if (!g.length || g[g.length - 1].arc !== a.arc) g.push({ arc: a.arc, idx: [] }); g[g.length - 1].idx.push(i); }); return g; };
@@ -250,6 +259,54 @@ function showEssays(fromPop, y) {
   };
   page.innerHTML = `<p><button id="back">${T('back')}</button></p><h1>${T('essTitle')}</h1><p class="ess-intro">${esc(E.intro || '')}</p>` +
     E.entries.map(card).join('');
+  page.querySelector('#back').onclick = goBack;
+  page.querySelectorAll('.ev').forEach(el => el.onclick = () => { const [k, n] = el.dataset.ev.split(':'); openEvidence(S.evmap[k][+n], true); });
+  window.scrollTo(0, y || 0);
+}
+/* 漂泊者は何者か (2026-12-12, the user's sketch): one band per era, the rover's line on the left, a red double line (time),
+   the Fractsidus line on the right. One side is open (cards), the other is folded (rover = dots, leader = small boxes);
+   pressing a folded item opens that side and brings the same entry into view. 'both' = the text puts the two in one scene:
+   a card across the line. Entries past the reader's progress are only counted. */
+function showRover(fromPop, y, f) {
+  f = f === 'rover' ? 'rover' : 'leader';
+  if (!fromPop) navTo({ v: 'rover', f });
+  const page = app.querySelector('#page'); S.panels = []; renderPanels(); S.evmap = {};
+  const E = S.rover || { eras: [], entries: [] };
+  const open = E.entries.filter(e => e.reveal <= S.progress), locked = E.entries.length - open.length;
+  const item = e => {
+    const k = 'r' + Object.keys(S.evmap).length; S.evmap[k] = e.evidence;
+    const card = `<div class="rv-card"><div class="rv-t">${badge(e.confidence)}${esc(e.title)}</div>
+      <div class="rv-b">${e.body.map(t => `<p>${esc(t)}</p>`).join('')}</div>${evChips(e.evidence, k)}</div>`;
+    return `<div class="rv-item ${e.side}" id="rv-${esc(e.id)}">${e.side === 'both' ? '' : `<button class="rv-mini" data-side="${e.side}" data-id="${esc(e.id)}" title="${esc(e.title)}"><span class="rv-mk"></span><span class="rv-mt">${esc(e.title)}</span></button>`}${card}</div>`;
+  };
+  const bands = E.eras.map(era => {
+    const es = open.filter(e => e.era === era.id); if (!es.length) return '';
+    const side = s => es.filter(e => e.side === s).map(item).join(''), both = side('both');
+    return `<section class="rv-era"><h2 class="rv-eh"><span>${esc(era.label)}</span></h2>
+      <div class="rv-row"><div class="rv-col rv-L">${side('rover')}</div><div class="rv-axis" aria-hidden="true"></div><div class="rv-col rv-R">${side('leader')}</div></div>
+      ${both ? `<div class="rv-row rv-brow"><div class="rv-axis" aria-hidden="true"></div><div class="rv-both">${both}</div></div>` : ''}</section>`;
+  }).join('');
+  page.innerHTML = `<p><button id="back">${T('back')}</button></p><h1>${T('rov')}</h1>${E.intro ? `<p class="rv-intro">${esc(E.intro)}</p>` : ''}<p class="rv-hint">${T('rvIntroHint')}</p>
+    <div class="rv" data-f="${f}"><div class="rv-legend"><button data-f="rover"><span class="rv-mk"></span>${T('rvRover')}</button><span class="rv-axis" aria-hidden="true"></span><button data-f="leader"><span class="rv-mk"></span>${T('rvLeader')}</button></div>
+    ${bands || `<p class="empty">${T('rvNone')}</p>`}</div>` + (locked ? `<p class="yori-locked">${T('rvLocked').replace('{n}', locked)}</p>` : '');
+  const rv = page.querySelector('.rv');
+  const setF = (nf, id) => {
+    if (rv.dataset.f === nf) return;
+    // fade out, swap the layout in one step, fade in: animating the column widths showed cards squeezed into the
+    // narrow column for a moment (user 2026-12-12)
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const swap = () => {
+      const el = id && page.querySelector('#rv-' + CSS.escape(id));
+      rv.dataset.f = nf; try { history.replaceState({ v: 'rover', f: nf }, ''); } catch (e) {}
+      if (el) { const hh = (app.querySelector('header') || {}).offsetHeight || 52, lg = rv.querySelector('.rv-legend').offsetHeight;
+        scrollTo(0, el.getBoundingClientRect().top + scrollY - hh - lg - 12); }
+      rv.classList.remove('fading');
+    };
+    if (still) return swap();
+    rv.classList.add('fading'); setTimeout(swap, 140);
+  };
+  page.querySelectorAll('.rv-mini').forEach(b => b.onclick = () => setF(b.dataset.side, b.dataset.id));
+  page.querySelectorAll('.rv-legend button').forEach(b => b.onclick = () => setF(b.dataset.f));
   page.querySelector('#back').onclick = goBack;
   page.querySelectorAll('.ev').forEach(el => el.onclick = () => { const [k, n] = el.dataset.ev.split(':'); openEvidence(S.evmap[k][+n], true); });
   window.scrollTo(0, y || 0);
