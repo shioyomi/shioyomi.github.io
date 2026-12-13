@@ -10,7 +10,7 @@ const UI = {
         line: '本文', ctx: '前後の文脈', jaFallback: '', fail: '読み込みに失敗しました', mt: '',
         ppl: '人物考察', pplTitle: '人物考察（この進度まで）', tabPlay: '主要人物', tabOther: 'その他の人物', bio: '人物の歩み（本文の整理）', anN: '考察', noAn: 'この人物の考察はまだありません。', back: '← 幕に戻る', spoil: 'この先は、現在の進度より後の内容を含む可能性があります（クリックで開く）', more: '推理を読む', charPage: '人物ページを開く', noChars: 'この進度ではまだ表示できる人物がいません。', since: ' から', loading: '読み込み中…', analysis: '考察', offMain: '本編では未登場（活動・地域任務など）', evN: '根拠を見る',
         ess: '章のことば', essTitle: '章のことば', essRead: '編者の読み', essHow: 'この読みについて', essSrc: '出典', essEv: '根拠の台詞', about: 'このサイトについて', yori: '寄り道', yoriEv: 'ゲームの中の根拠', yoriSrc: '出典', yoriAll: 'すべて', yoriNone: 'まだ読めるカードがありません。', yoriLocked: 'この先の物語に、あと {n} 枚あります。', yoriRel: 'あわせて読む：', top: 'ページの先頭へ',
-        rov: '漂泊者は何者か', rvRover: '漂泊者', rvLeader: '残星組織', rvIntroHint: '札の縁と透かしの印で、どちらの線かを示します。', rvLocked: 'この先の物語に、あと {n} 項目あります。', rvNone: 'この進度では、まだ並べられる項目がありません。', rvSurface: '水面', rvSeabed: '海底',
+        rov: '漂泊者は何者か', rvRover: '漂泊者', rvLeader: '残星組織', rvIntroHint: '札の縁と透かしの印で、どちらの線かを示します。', rvLocked: 'この先の物語に、あと {n} 項目あります。', rvNone: 'この進度では、まだ並べられる項目がありません。', rvPopCards: 'この線がつなぐ札（浅い順）', rvLetGo: '強調を外す', rvSurface: '水面', rvSeabed: '海底',
         credit: '企画・監修：橘なるもの ／ 解析・執筆：Claude（Anthropic）。非公式のファンサイトです。ゲーム本文の著作権は Kuro Games に帰属します。' },
   zh: { site: '鳴潮 劇情解析', arc: '今州篇', intro: '依據遊戲文本引用的劇情解析。選擇遊戲進度後，只會顯示到該幕為止的內容。', where: '你玩到哪裡了？',
         lang: '語言', read: '以這個進度閱讀', later: '之後可以在上方變更進度', index: '索引', setp: '變更進度', locked: '尚未遊玩的幕（點擊以更新進度）',
@@ -22,7 +22,7 @@ const UI = {
         line: '遊戲文本', ctx: '前後文', jaFallback: '（此句沒有官方中文對照，顯示日文原句）', fail: '載入失敗', mt: '說明文字為機器翻譯（日文版為原稿），遊戲台詞為官方中文版。',
         ppl: '人物考察', pplTitle: '人物考察（到目前進度）', tabPlay: '主要人物', tabOther: '其他人物', bio: '人物經歷（文本整理）', anN: '考察', noAn: '這個人物還沒有考察。', back: '← 回到劇情', spoil: '以下內容可能含有目前進度之後的劇透（點擊展開）', more: '閱讀推理', charPage: '開啟人物頁面', noChars: '這個進度還沒有可以顯示的人物。', since: ' 起', loading: '載入中…', analysis: '考察', offMain: '主線未登場（活動、地區任務等）', evN: '查看根據',
         ess: '章之語', essTitle: '章之語', essRead: '編者的解讀', essHow: '關於這個解讀', essSrc: '出處', essEv: '依據的台詞', about: '關於本站', yori: '繞個路', yoriEv: '遊戲裡的依據', yoriSrc: '出處', yoriAll: '全部', yoriNone: '目前還沒有可以閱讀的卡片。', yoriLocked: '後面的劇情裡，還有 {n} 張。', yoriRel: '接著讀：', top: '回到頁首',
-        rov: '漂泊者是誰', rvRover: '漂泊者', rvLeader: '殘星會', rvIntroHint: '卡片的邊色與浮水印，標出是哪一方的線。', rvLocked: '後面的劇情裡，還有 {n} 項。', rvNone: '這個進度還沒有可以排上的項目。', rvSurface: '水面', rvSeabed: '海底',
+        rov: '漂泊者是誰', rvRover: '漂泊者', rvLeader: '殘星會', rvIntroHint: '卡片的邊色與浮水印，標出是哪一方的線。', rvLocked: '後面的劇情裡，還有 {n} 項。', rvNone: '這個進度還沒有可以排上的項目。', rvPopCards: '這條線串起的卡片（由淺到深）', rvLetGo: '取消強調', rvSurface: '水面', rvSeabed: '海底',
         credit: '企劃・監修：橘なるもの ／ 解析・撰寫：Claude（Anthropic）。非官方粉絲網站，遊戲文本版權屬於 Kuro Games。' } };
 const T = k => (UI[S.lang] || UI.ja)[k];
 // evidence chips: up to two stay in view; more fold under one line so reading isn't interrupted
@@ -266,6 +266,7 @@ function showEssays(fromPop, y) {
 /* 漂泊者は何者か: one band per era, one line of cards (user 2026-12-13: the two-line layout had few crossings and made
    readers switch sides). A card's side shows as its left edge (ink = rover, wine = Fractsidus) and a faint watermark of
    the side's mark; 'both' carries both. Entries past the reader's progress are only counted. */
+const RV_SLOTS = 4;  // threads risen into the right margin at once (user 2026-12-14: 3–4)
 function showRover(fromPop, y) {
   if (!fromPop) navTo({ v: 'rover' });
   const page = app.querySelector('#page'); S.panels = []; renderPanels(); S.evmap = {};
@@ -274,7 +275,7 @@ function showRover(fromPop, y) {
   const item = e => {
     const k = 'r' + Object.keys(S.evmap).length; S.evmap[k] = e.evidence;
     const mine = ths.filter(t => t.cards.includes(e.id));
-    const tags = mine.length ? `<div class="rv-ths">${mine.map(t => `<button class="rv-th th${t.i}" data-t="${esc(t.id)}">${esc(t.label)}</button>`).join('')}</div><p class="rv-note" hidden></p>` : '';
+    const tags = mine.length ? `<div class="rv-ths">${mine.map(t => `<button class="rv-th th${t.i}" data-t="${esc(t.id)}">${esc(t.label)}</button>`).join('')}</div>` : '';
     const card = `<div class="rv-card"><div class="rv-t">${badge(e.confidence)}${esc(e.title)}</div>
       <div class="rv-b">${e.body.map(t => `<p>${esc(t)}</p>`).join('')}</div>${evChips(e.evidence, k)}${tags}</div>`;
     return `<div class="rv-item ${e.side}" id="rv-${esc(e.id)}">${card}</div>`;
@@ -303,41 +304,141 @@ function showRover(fromPop, y) {
   page.innerHTML = `<p><button id="back">${T('back')}</button></p><h1>${T('rov')}</h1>${E.intro ? `<p class="rv-intro">${esc(E.intro)}</p>` : ''}
     <p class="rv-hint">${key('rover')}${key('leader')}<span>${T('rvIntroHint')}</span></p>
     <div class="rv">${locked ? `<p class="yori-locked rv-above">${T('rvLocked').replace('{n}', locked)}</p>` : ''}
-    ${bands ? `<div class="rv-sea" style="--lanes:${lastIn.length}">${bands}<svg class="rv-lines" aria-hidden="true"></svg></div>` : `<p class="empty">${T('rvNone')}</p>`}</div>`;
+    ${bands ? `<div class="rv-sea" style="--lanes:${Math.min(lastIn.length, RV_SLOTS)}"><svg class="rv-lines" aria-hidden="true"></svg>${bands}</div>` : `<p class="empty">${T('rvNone')}</p>`}</div>`;
   page.querySelector('#back').onclick = goBack;
   const sea = page.querySelector('.rv-sea');
   if (S.rvObs) S.rvObs.disconnect();
+  if (S.rvOff) S.rvOff();
   if (sea && ths.length) {
     const svg = sea.querySelector('.rv-lines'), NS = 'http://www.w3.org/2000/svg';
-    // each thread gets a lane in the right margin: a stub from every card's edge to the lane, joined by one vertical line
-    const draw = () => {
-      const box = sea.getBoundingClientRect(), W = box.width, gap = W < 600 ? 7 : 10;
-      svg.setAttribute('viewBox', `0 0 ${W} ${box.height}`); svg.replaceChildren();
-      ths.forEach(t => {
-        const pts = t.cards.map(id => sea.querySelector('#rv-' + CSS.escape(id) + ' .rv-card')).filter(Boolean).map(c => {
-          const r = c.getBoundingClientRect(); return { x: r.right - box.left, y: r.top - box.top + 22 };
-        }).sort((a, b) => a.y - b.y);
-        if (pts.length < 2) return;
-        const x = W - 8 - t.lane * gap, g = document.createElementNS(NS, 'g');
-        g.setAttribute('class', `th${t.i}${sea.dataset.hl === t.id ? ' on' : ''}`); g.dataset.t = t.id;
-        const d = `M${x} ${pts[0].y}V${pts[pts.length - 1].y}` + pts.map(p => `M${p.x} ${p.y}H${x}`).join('');
-        const path = document.createElementNS(NS, 'path'); path.setAttribute('d', d); g.append(path);
-        pts.forEach(p => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', 3.5); g.append(c); });
-        svg.append(g);
-      });
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // threads surface (user 2026-12-14): a thread far from the screen runs faint and thin beneath the cards, seen only in
+    // the gaps; as one of its cards nears the screen it rises into the right margin, which holds at most RV_SLOTS lines.
+    // A risen thread keeps its slot until it sinks again (lines never trade places while seen); when a nearer thread
+    // needs a slot, the farthest risen one sinks. p (0 deep … 1 risen) eases toward its target, so nothing jumps.
+    let geo = null;  // card positions in sea coordinates, measured on resize only
+    const measure = () => {
+      const box = sea.getBoundingClientRect(), le = sea.querySelector('.rv-list'), list = le.getBoundingClientRect();
+      geo = { W: box.width, H: box.height, L: list.left - box.left, C: list.right - box.left - parseFloat(getComputedStyle(le).paddingRight),
+        gap: box.width < 600 ? 7 : 10, cards: {} };
+      ths.forEach(t => t.cards.forEach(id => {
+        const c = sea.querySelector('#rv-' + CSS.escape(id) + ' .rv-card'); if (!c) return;
+        const r = c.getBoundingClientRect(); geo.cards[id] = { x: r.right - box.left, y: r.top - box.top + 22 };
+      }));
+      svg.setAttribute('viewBox', `0 0 ${geo.W} ${geo.H}`);
     };
-    S.rvObs = new ResizeObserver(draw); S.rvObs.observe(sea); draw();
-    // a thread's tag shows its note under the card and brings that thread forward; pressing it again lets go
-    page.querySelectorAll('.rv-th').forEach(b => b.onclick = () => {
-      const t = ths.find(x => x.id === b.dataset.t), note = b.closest('.rv-card').querySelector('.rv-note');
-      const on = sea.dataset.hl !== t.id || note.hidden;
-      page.querySelectorAll('.rv-note').forEach(n => { n.hidden = true; });
-      page.querySelectorAll('.rv-th').forEach(x => x.classList.toggle('on', on && x.dataset.t === t.id));
-      page.querySelectorAll('.rv-item').forEach(it => it.classList.toggle('hl', on && t.cards.includes(it.id.slice(3))));
-      svg.querySelectorAll('g').forEach(g => g.classList.toggle('on', on && g.dataset.t === t.id));
-      if (on) { note.innerHTML = (t.confidence ? badge(t.confidence) : '') + esc(t.note); note.className = `rv-note th${t.i}`; note.hidden = false; sea.dataset.hl = t.id; }
-      else delete sea.dataset.hl;
-    });
+    const st = {};  // per thread: p (now), slot, lastSlot
+    ths.forEach((t, k) => { st[t.id] = { p: 0, slot: -1, lastSlot: 0, under: (k + 0.5) / ths.length }; });
+    const targets = () => {
+      const box = sea.getBoundingClientRect(), head = document.querySelector('header')?.getBoundingClientRect().bottom || 0;
+      const top = head - box.top, bot = innerHeight - box.top, reach = innerHeight * 0.6;
+      const near = ths.map(t => {
+        const ys = t.cards.map(id => geo.cards[id]).filter(Boolean).map(c => c.y);
+        const dist = Math.min(...ys.map(y => y < top ? top - y : y > bot ? y - bot : 0));
+        const want = sea.dataset.hl === t.id ? 1 : Math.max(0, 1 - dist / reach);
+        return { t, dist: sea.dataset.hl === t.id ? -1 : dist, want: want * want * (3 - 2 * want) };
+      });
+      // free the slots of threads that have sunk; then seat rising threads, nearest first
+      near.forEach(n => { const s = st[n.t.id]; if (s.slot >= 0 && n.want === 0 && s.p < 0.02) s.slot = -1; });
+      near.filter(n => n.want > 0).sort((a, b) => a.dist - b.dist).forEach(n => {
+        const s = st[n.t.id]; if (s.slot >= 0) return;
+        const used = new Set(ths.map(t => st[t.id].slot).filter(x => x >= 0));
+        let free = [...Array(RV_SLOTS).keys()].find(k => !used.has(k));
+        if (free == null) {  // the farthest seated thread gives way, if this one is clearly nearer
+          const far = near.filter(m => st[m.t.id].slot >= 0).sort((a, b) => b.dist - a.dist)[0];
+          if (!far || far.dist <= n.dist + 40) return;
+          free = st[far.t.id].slot; st[far.t.id].slot = -1;
+        }
+        s.slot = s.lastSlot = free;
+      });
+      return Object.fromEntries(near.map(n => [n.t.id, st[n.t.id].slot >= 0 ? n.want : 0]));
+    };
+    const paint = () => {
+      svg.replaceChildren();
+      ths.forEach(t => {
+        const s = st[t.id], pts = t.cards.map(id => geo.cards[id]).filter(Boolean).sort((a, b) => a.y - b.y);
+        if (pts.length < 2) return;
+        const deepX = geo.L + (geo.C - geo.L) * (0.12 + 0.76 * s.under), laneX = geo.C + 6 + s.lastSlot * geo.gap;
+        const x = deepX + (laneX - deepX) * s.p, g = document.createElementNS(NS, 'g');
+        g.setAttribute('class', `th${t.i}${sea.dataset.hl === t.id ? ' on' : ''}`); g.dataset.t = t.id;
+        g.style.opacity = sea.dataset.hl && sea.dataset.hl !== t.id ? 0.15 : (0.22 + 0.68 * s.p).toFixed(2);
+        g.style.strokeWidth = sea.dataset.hl === t.id ? 3 : (1 + s.p).toFixed(2);
+        const d = `M${x} ${pts[0].y}V${pts[pts.length - 1].y}` + pts.map(q => `M${q.x} ${q.y}H${x}`).join('');
+        const path = document.createElementNS(NS, 'path'); path.setAttribute('d', d); g.append(path);
+        if (s.p > 0.5) {
+          pts.forEach(q => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', q.x); c.setAttribute('cy', q.y); c.setAttribute('r', 3.5); g.append(c); });
+          const hit = document.createElementNS(NS, 'path'); hit.setAttribute('d', `M${x} ${pts[0].y}V${pts[pts.length - 1].y}`);
+          hit.setAttribute('class', 'hit'); hit.onclick = () => rvPop(t); g.append(hit);
+        }
+        svg.append(g);
+        if (sea.dataset.hl === t.id) placeX(t, x, pts[0].y, pts[pts.length - 1].y);
+      });
+      if (!sea.dataset.hl) xb.hidden = true;
+    };
+    // the brought-forward thread carries its own ✕ on the line (user 2026-12-14): it rides the line at 70% of the screen;
+    // when the line is off screen it waits at the screen's edge, pointing the way to the line
+    const xb = document.createElement('button'); xb.className = 'rv-x'; xb.hidden = true; sea.append(xb);
+    xb.onclick = () => focus(null);
+    const placeX = (t, x, y0, y1) => {
+      const box = sea.getBoundingClientRect(), head = document.querySelector('header')?.getBoundingClientRect().bottom || 0;
+      const top = head - box.top + 18, bot = innerHeight - box.top - 72;  // stay clear of the ↑ button
+      let y = Math.min(Math.max(top + (bot - top) * 0.7, y0 + 14), y1 - 14), dir = '';
+      if (y < top) { y = top; dir = 'up'; } else if (y > bot) { y = bot; dir = 'down'; }
+      xb.hidden = false; xb.className = `rv-x th${t.i}${dir ? ' ' + dir : ''}`;
+      xb.style.left = x + 'px'; xb.style.top = y + 'px';
+      xb.textContent = dir === 'up' ? '↑ ✕' : dir === 'down' ? '↓ ✕' : '✕';
+      xb.title = xb.ariaLabel = `${T('rvLetGo')}：${t.label}`;
+    };
+    let raf = 0;
+    const step = () => {
+      raf = 0; if (!sea.isConnected) return S.rvOff && S.rvOff();
+      const goal = targets(); let moving = false;
+      ths.forEach(t => {
+        const s = st[t.id], g = goal[t.id], dp = g - s.p;
+        if (still || Math.abs(dp) < 0.01) s.p = g; else { s.p += dp * 0.22; moving = true; }
+      });
+      paint();
+      if (moving) raf = requestAnimationFrame(step);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+    addEventListener('scroll', kick, { passive: true });
+    S.rvOff = () => { removeEventListener('scroll', kick); if (raf) cancelAnimationFrame(raf); raf = 0; S.rvOff = null; };
+    S.rvObs = new ResizeObserver(() => { measure(); kick(); }); S.rvObs.observe(sea); measure();
+    // bring one thread forward (its line, its tags, its cards), or let go with t = null
+    const focus = t => {
+      page.querySelectorAll('.rv-th').forEach(x => x.classList.toggle('on', !!t && x.dataset.t === t.id));
+      page.querySelectorAll('.rv-item').forEach(it => it.classList.toggle('hl', !!t && t.cards.includes(it.id.slice(3))));
+      if (t) sea.dataset.hl = t.id; else delete sea.dataset.hl;
+      kick();
+    };
+    // a thread opens in a window like 推理を読む (user 2026-12-14): how the cards connect, then the cards themselves in
+    // sea order (shallow → deep); a card in the list closes the window and scrolls to it, the thread stays forward
+    const rvPop = t => {
+      focus(t);
+      const col = getComputedStyle(page.querySelector('.rv')).getPropertyValue('--th' + t.i).trim();
+      const list = [...t.cards].sort((a, b) => pos[a] - pos[b]).map(id => {
+        const e = open.find(x => x.id === id), era = E.eras.find(r => r.id === e.era);
+        return `<button class="rv-pc ${e.side}" data-c="${esc(id)}"><span class="rv-pe">${esc(era ? era.label : '')}</span><span class="rv-pt">${esc(e.title)}</span></button>`;
+      }).join('');
+      const d = document.createElement('div'); d.className = 'modal-bg';
+      d.innerHTML = `<div class="modal wide rv-pop" style="--c:${col}"><h3><span class="rv-pd">◆</span>${esc(t.label)}</h3>
+        <p class="rv-pn">${t.confidence ? badge(t.confidence) : ''}${esc(t.note)}</p>
+        <h4 class="rv-ph">${T('rvPopCards')}</h4><div class="rv-pl">${list}</div>
+        <div class="btns"><button>${T('rvLetGo')}</button><button class="primary">${T('close')}</button></div></div>`;
+      const close = () => { d.remove(); document.removeEventListener('keydown', esc_); };
+      const esc_ = e => { if (e.key === 'Escape') close(); };
+      d.onclick = e => { if (e.target === d) close(); };
+      const [letGo, ok] = d.querySelectorAll('.btns button');
+      ok.onclick = close; letGo.onclick = () => { close(); focus(null); };
+      d.querySelectorAll('.rv-pc').forEach(b => b.onclick = () => {
+        close(); const it = page.querySelector('#rv-' + CSS.escape(b.dataset.c));
+        if (it) { it.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash'); }
+      });
+      document.addEventListener('keydown', esc_);
+      document.body.appendChild(d);
+    };
+    page.querySelectorAll('.rv-th').forEach(b => b.onclick = () => rvPop(ths.find(x => x.id === b.dataset.t)));
+    step();
   }
   page.querySelectorAll('.ev').forEach(el => el.onclick = () => { const [k, n] = el.dataset.ev.split(':'); openEvidence(S.evmap[k][+n], true); });
   window.scrollTo(0, y || 0);

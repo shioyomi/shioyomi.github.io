@@ -404,8 +404,9 @@ article.yori > .yori-tags { margin: 0 0 4px; }
   @keyframes wuwa-twinkle { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
   :root[data-theme="dark"] .page h2::before { animation: wuwa-twinkle 4.5s ease-in-out infinite; }
 }
-/* 漂泊者は何者か: one line of cards in in-world time (single line since 2026-12-13). A card's side = its left edge
-   (ink = rover, wine = Fractsidus, user 2026-12-13) and a faint watermark of the side's mark. */
+/* 漂泊者は何者か: one line of cards in in-world time (single line since 2026-12-13). A card's side = an edge and a faint
+   watermark of the side's mark: the rover always on the left in ink, Fractsidus always on the right in wine (user
+   2026-12-14); a card of both carries both. */
 .rv { --dot: var(--ink); --wine: #7d1f2e; }
 :root[data-theme="dark"] .rv, :root[data-theme="dark"] .rv-hint { --wine: #d0687a; }
 .rv-hint { --dot: var(--ink); --wine: #7d1f2e; }
@@ -432,23 +433,24 @@ article.yori > .yori-tags { margin: 0 0 4px; }
 .page h2.rv-eh::before, :root[data-theme="dark"] .page h2.rv-eh::after { display: none; }
 .rv-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 12px; }
 .rv-card { position: relative; isolation: isolate; overflow: hidden; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
-.rv-item.rover .rv-card { border-left: 4px solid var(--dot); }
-.rv-item.leader .rv-card { border-left: 4px solid var(--wine); }
-.rv-item.both .rv-card { border-left: 4px solid var(--dot); border-right: 4px solid var(--wine); }
+.rv-item.rover .rv-card, .rv-item.both .rv-card { border-left: 4px solid var(--dot); }
+.rv-item.leader .rv-card, .rv-item.both .rv-card { border-right: 4px solid var(--wine); }
 /* watermark: the side's mark, large and faint, behind the text */
 .rv-card::before, .rv-card::after { content: ""; position: absolute; z-index: -1; bottom: -10px; width: 110px; height: 120px; opacity: .07; pointer-events: none; }
 :root[data-theme="dark"] .rv-card::before, :root[data-theme="dark"] .rv-card::after { opacity: .1; }
-.rv-item.rover .rv-card::after, .rv-item.both .rv-card::before { right: 8px; background: var(--dot); -webkit-mask: url(marks/rover.webp) center / contain no-repeat; mask: url(marks/rover.webp) center / contain no-repeat; }
+.rv-item.rover .rv-card::after, .rv-item.both .rv-card::before { left: 8px; background: var(--dot); -webkit-mask: url(marks/rover.webp) center / contain no-repeat; mask: url(marks/rover.webp) center / contain no-repeat; }
 .rv-item.leader .rv-card::after, .rv-item.both .rv-card::after { right: 8px; width: 130px; background: var(--wine); -webkit-mask: url(marks/fractsidus.webp) center / contain no-repeat; mask: url(marks/fractsidus.webp) center / contain no-repeat; opacity: .09; }
-.rv-item.both .rv-card::before { right: 140px; }
 /* threads (2026-12-13): lanes in the right margin of the sea, one colour each; tags on the cards open the note */
 .rv { --th0: #b07d1a; --th1: #2a7f70; --th2: #6a4ea3; --th3: #b5527a; --th4: #3b6fb6; --th5: #6f8a2a; --th6: #c0602a; }
 :root[data-theme="dark"] .rv { --th0: #e0b450; --th1: #5cc2ae; --th2: #a98ce0; --th3: #e08aac; --th4: #7fb0f0; --th5: #b5cf6a; --th6: #f0a070; }
 .rv-sea { position: relative; }
+/* the lines run beneath the cards (2026-12-14): the svg comes first, the bands' lists and headings sit above it */
+.rv-sea .rv-list, .rv-sea .rv-eh { position: relative; z-index: 1; }
+.rv-sea .rv-list { pointer-events: none; } .rv-sea .rv-item { pointer-events: auto; }
 .rv-sea .rv-list { padding-right: calc(var(--lanes, 0) * 10px + 8px); }
 @media (max-width: 600px) { .rv-sea .rv-list { padding-right: calc(var(--lanes, 0) * 7px + 6px); } }
-.rv-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.rv-lines g { fill: none; stroke-width: 2; stroke-linecap: round; opacity: .85; transition: opacity .15s; }
+.rv-lines { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.rv-lines g { fill: none; stroke-linecap: round; }  /* opacity and width are set per frame as a thread rises */
 .rv-lines circle { stroke: none; }
 .rv-lines .th0 { stroke: var(--th0); } .rv-lines .th0 circle { fill: var(--th0); }
 .rv-lines .th1 { stroke: var(--th1); } .rv-lines .th1 circle { fill: var(--th1); }
@@ -457,8 +459,6 @@ article.yori > .yori-tags { margin: 0 0 4px; }
 .rv-lines .th4 { stroke: var(--th4); } .rv-lines .th4 circle { fill: var(--th4); }
 .rv-lines .th5 { stroke: var(--th5); } .rv-lines .th5 circle { fill: var(--th5); }
 .rv-lines .th6 { stroke: var(--th6); } .rv-lines .th6 circle { fill: var(--th6); }
-.rv-sea[data-hl] .rv-lines g { opacity: .2; }
-.rv-sea[data-hl] .rv-lines g.on { opacity: 1; stroke-width: 3; }
 .rv-ths { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .rv-th { font-size: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid currentColor; background: transparent; line-height: 1.6; }
 .rv-th::before { content: "◆ "; }
@@ -469,10 +469,31 @@ article.yori > .yori-tags { margin: 0 0 4px; }
 .rv-th.on.th2 { background: var(--th2); border-color: var(--th2); } .rv-th.on.th3 { background: var(--th3); border-color: var(--th3); }
 .rv-th.on.th4 { background: var(--th4); border-color: var(--th4); } .rv-th.on.th5 { background: var(--th5); border-color: var(--th5); }
 .rv-th.on.th6 { background: var(--th6); border-color: var(--th6); }
-.rv-note { margin: 8px 0 0; padding: 8px 12px; font-size: 14px; line-height: 1.8; color: var(--ink); border-left: 3px solid var(--c); background: color-mix(in srgb, var(--c) 9%, transparent); border-radius: 0 8px 8px 0; }
-.rv-note.th0 { --c: var(--th0); } .rv-note.th1 { --c: var(--th1); } .rv-note.th2 { --c: var(--th2); } .rv-note.th3 { --c: var(--th3); }
-.rv-note.th4 { --c: var(--th4); } .rv-note.th5 { --c: var(--th5); } .rv-note.th6 { --c: var(--th6); }
 .rv-item.hl .rv-card { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 25%, transparent); }
+/* the ✕ riding the brought-forward line (2026-12-14) */
+.rv-x { position: absolute; z-index: 3; transform: translate(-50%, -50%); min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px;
+  border: 2px solid var(--panel); background: var(--c); color: var(--panel); font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.rv-x.th0 { --c: var(--th0); } .rv-x.th1 { --c: var(--th1); } .rv-x.th2 { --c: var(--th2); } .rv-x.th3 { --c: var(--th3); }
+.rv-x.th4 { --c: var(--th4); } .rv-x.th5 { --c: var(--th5); } .rv-x.th6 { --c: var(--th6); }
+/* a thread in a window (2026-12-14): --c is the thread's colour, read from .rv because the window sits outside it */
+.rv-lines .hit { stroke: transparent; stroke-width: 16; pointer-events: stroke; cursor: pointer; }
+.rv-pop { --dot: var(--ink); --wine: #7d1f2e; max-width: 620px; }
+:root[data-theme="dark"] .rv-pop { --wine: #d0687a; }
+.rv-pop h3 .rv-pd { color: var(--c); margin-right: 8px; font-size: .85em; }
+.rv-pop .rv-pn { border-left: 3px solid var(--c); padding: 10px 14px; background: color-mix(in srgb, var(--c) 9%, transparent); }
+.rv-pop .rv-pn .badge { margin-right: 8px; }
+.rv-pop .rv-ph { margin: 18px 0 8px; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .04em; }
+.rv-pl { display: flex; flex-direction: column; gap: 6px; margin: 0 0 18px; padding-left: 14px; border-left: 2px solid var(--c); }
+.rv-pc { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+  padding: 8px 12px; background: var(--bg); border: 1px solid var(--line); line-height: 1.5; }
+.rv-pc:hover { border-top-color: var(--c); border-bottom-color: var(--c); }
+.rv-pc.rover, .rv-pc.both { border-left: 4px solid var(--dot); }
+.rv-pc.leader, .rv-pc.both { border-right: 4px solid var(--wine); }
+.rv-pe { font-size: 12px; color: var(--muted); }
+.rv-pt { font-weight: 600; }
+.rv-item.flash .rv-card { animation: rvflash 1.4s ease-out; }
+@keyframes rvflash { 0%, 30% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 45%, transparent); } 100% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 25%, transparent); } }
 .rv-t { font-weight: 600; margin-bottom: 6px; }
 .rv-b p { margin: 0 0 8px; line-height: 1.85; }
 @media (max-width: 600px) {
