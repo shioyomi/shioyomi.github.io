@@ -271,8 +271,6 @@ function showRover(fromPop, y) {
   const page = app.querySelector('#page'); S.panels = []; renderPanels(); S.evmap = {};
   const E = S.rover || { eras: [], entries: [] };
   const open = E.entries.filter(e => e.reveal <= S.progress), locked = E.entries.length - open.length;
-  // threads (user 2026-12-13): a line in the right margin ties cards whose events the text links across the two sides
-  const ths = (E.threads || []).filter(t => t.reveal <= S.progress).map((t, i) => ({ ...t, i: i % 4 }));
   const item = e => {
     const k = 'r' + Object.keys(S.evmap).length; S.evmap[k] = e.evidence;
     const mine = ths.filter(t => t.cards.includes(e.id));
@@ -285,6 +283,15 @@ function showRover(fromPop, y) {
   // undated) rest on the sea floor. Depth d (0 surface … 1 floor) tints each band; deep bands switch to light text.
   const seq = [...E.eras.filter(x => !x.floor).reverse(), ...E.eras.filter(x => x.floor).reverse()]
     .filter(era => open.some(e => e.era === era.id));
+  // threads (user 2026-12-13): a line in the right margin ties cards whose events the text links across the two sides.
+  // Lanes are shared by threads that do not overlap on the page (counted in card order, so the layout does not matter);
+  // the colour follows the lane, so threads side by side never share one.
+  const pos = {}; seq.forEach(era => open.filter(e => e.era === era.id).forEach(e => { pos[e.id] = Object.keys(pos).length; }));
+  const lastIn = [];
+  const ths = (E.threads || []).filter(t => t.reveal <= S.progress && t.cards.every(c => c in pos))
+    .map(t => ({ ...t, lo: Math.min(...t.cards.map(c => pos[c])), hi: Math.max(...t.cards.map(c => pos[c])) }))
+    .sort((a, b) => a.lo - b.lo || b.hi - a.hi)
+    .map(t => { let k = lastIn.findIndex(h => h < t.lo); if (k < 0) k = lastIn.length; lastIn[k] = t.hi; return { ...t, lane: k, i: k % 7 }; });
   const bands = seq.map((era, i) => {
     const es = open.filter(e => e.era === era.id);
     const d = era.depth != null ? era.depth / 100 : seq.length > 1 ? i / (seq.length - 1) : 0;
@@ -296,7 +303,7 @@ function showRover(fromPop, y) {
   page.innerHTML = `<p><button id="back">${T('back')}</button></p><h1>${T('rov')}</h1>${E.intro ? `<p class="rv-intro">${esc(E.intro)}</p>` : ''}
     <p class="rv-hint">${key('rover')}${key('leader')}<span>${T('rvIntroHint')}</span></p>
     <div class="rv">${locked ? `<p class="yori-locked rv-above">${T('rvLocked').replace('{n}', locked)}</p>` : ''}
-    ${bands ? `<div class="rv-sea" style="--lanes:${ths.length}">${bands}<svg class="rv-lines" aria-hidden="true"></svg></div>` : `<p class="empty">${T('rvNone')}</p>`}</div>`;
+    ${bands ? `<div class="rv-sea" style="--lanes:${lastIn.length}">${bands}<svg class="rv-lines" aria-hidden="true"></svg></div>` : `<p class="empty">${T('rvNone')}</p>`}</div>`;
   page.querySelector('#back').onclick = goBack;
   const sea = page.querySelector('.rv-sea');
   if (S.rvObs) S.rvObs.disconnect();
@@ -306,12 +313,12 @@ function showRover(fromPop, y) {
     const draw = () => {
       const box = sea.getBoundingClientRect(), W = box.width, gap = W < 600 ? 7 : 10;
       svg.setAttribute('viewBox', `0 0 ${W} ${box.height}`); svg.replaceChildren();
-      ths.forEach((t, k) => {
+      ths.forEach(t => {
         const pts = t.cards.map(id => sea.querySelector('#rv-' + CSS.escape(id) + ' .rv-card')).filter(Boolean).map(c => {
           const r = c.getBoundingClientRect(); return { x: r.right - box.left, y: r.top - box.top + 22 };
         }).sort((a, b) => a.y - b.y);
         if (pts.length < 2) return;
-        const x = W - 8 - k * gap, g = document.createElementNS(NS, 'g');
+        const x = W - 8 - t.lane * gap, g = document.createElementNS(NS, 'g');
         g.setAttribute('class', `th${t.i}${sea.dataset.hl === t.id ? ' on' : ''}`); g.dataset.t = t.id;
         const d = `M${x} ${pts[0].y}V${pts[pts.length - 1].y}` + pts.map(p => `M${p.x} ${p.y}H${x}`).join('');
         const path = document.createElementNS(NS, 'path'); path.setAttribute('d', d); g.append(path);
@@ -328,7 +335,7 @@ function showRover(fromPop, y) {
       page.querySelectorAll('.rv-th').forEach(x => x.classList.toggle('on', on && x.dataset.t === t.id));
       page.querySelectorAll('.rv-item').forEach(it => it.classList.toggle('hl', on && t.cards.includes(it.id.slice(3))));
       svg.querySelectorAll('g').forEach(g => g.classList.toggle('on', on && g.dataset.t === t.id));
-      if (on) { note.textContent = t.note; note.className = `rv-note th${t.i}`; note.hidden = false; sea.dataset.hl = t.id; }
+      if (on) { note.innerHTML = (t.confidence ? badge(t.confidence) : '') + esc(t.note); note.className = `rv-note th${t.i}`; note.hidden = false; sea.dataset.hl = t.id; }
       else delete sea.dataset.hl;
     });
   }
