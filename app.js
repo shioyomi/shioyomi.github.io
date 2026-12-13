@@ -10,7 +10,7 @@ const UI = {
         line: '本文', ctx: '前後の文脈', jaFallback: '', fail: '読み込みに失敗しました', mt: '',
         ppl: '人物考察', pplTitle: '人物考察（この進度まで）', tabPlay: '主要人物', tabOther: 'その他の人物', bio: '人物の歩み（本文の整理）', anN: '考察', noAn: 'この人物の考察はまだありません。', back: '← 幕に戻る', spoil: 'この先は、現在の進度より後の内容を含む可能性があります（クリックで開く）', more: '推理を読む', charPage: '人物ページを開く', noChars: 'この進度ではまだ表示できる人物がいません。', since: ' から', loading: '読み込み中…', analysis: '考察', offMain: '本編では未登場（活動・地域任務など）', evN: '根拠を見る',
         ess: '章のことば', essTitle: '章のことば', essRead: '編者の読み', essHow: 'この読みについて', essSrc: '出典', essEv: '根拠の台詞', about: 'このサイトについて', yori: '寄り道', yoriEv: 'ゲームの中の根拠', yoriSrc: '出典', yoriAll: 'すべて', yoriNone: 'まだ読めるカードがありません。', yoriLocked: 'この先の物語に、あと {n} 枚あります。', yoriRel: 'あわせて読む：', top: 'ページの先頭へ',
-        rov: '漂泊者は何者か', rvRover: '漂泊者', rvLeader: '残星組織', rvIntroHint: '左が漂泊者、右が残星組織の流れ。印を押すと、その側が開きます。', rvLocked: 'この先の物語に、あと {n} 項目あります。', rvNone: 'この進度では、まだ並べられる項目がありません。',
+        rov: '漂泊者は何者か', rvRover: '漂泊者', rvLeader: '残星組織', rvIntroHint: '札の縁と透かしの印で、どちらの線かを示します。', rvLocked: 'この先の物語に、あと {n} 項目あります。', rvNone: 'この進度では、まだ並べられる項目がありません。', rvSurface: '水面', rvSeabed: '海底',
         credit: '企画・監修：橘なるもの ／ 解析・執筆：Claude（Anthropic）。非公式のファンサイトです。ゲーム本文の著作権は Kuro Games に帰属します。' },
   zh: { site: '鳴潮 劇情解析', arc: '今州篇', intro: '依據遊戲文本引用的劇情解析。選擇遊戲進度後，只會顯示到該幕為止的內容。', where: '你玩到哪裡了？',
         lang: '語言', read: '以這個進度閱讀', later: '之後可以在上方變更進度', index: '索引', setp: '變更進度', locked: '尚未遊玩的幕（點擊以更新進度）',
@@ -22,7 +22,7 @@ const UI = {
         line: '遊戲文本', ctx: '前後文', jaFallback: '（此句沒有官方中文對照，顯示日文原句）', fail: '載入失敗', mt: '說明文字為機器翻譯（日文版為原稿），遊戲台詞為官方中文版。',
         ppl: '人物考察', pplTitle: '人物考察（到目前進度）', tabPlay: '主要人物', tabOther: '其他人物', bio: '人物經歷（文本整理）', anN: '考察', noAn: '這個人物還沒有考察。', back: '← 回到劇情', spoil: '以下內容可能含有目前進度之後的劇透（點擊展開）', more: '閱讀推理', charPage: '開啟人物頁面', noChars: '這個進度還沒有可以顯示的人物。', since: ' 起', loading: '載入中…', analysis: '考察', offMain: '主線未登場（活動、地區任務等）', evN: '查看根據',
         ess: '章之語', essTitle: '章之語', essRead: '編者的解讀', essHow: '關於這個解讀', essSrc: '出處', essEv: '依據的台詞', about: '關於本站', yori: '繞個路', yoriEv: '遊戲裡的依據', yoriSrc: '出處', yoriAll: '全部', yoriNone: '目前還沒有可以閱讀的卡片。', yoriLocked: '後面的劇情裡，還有 {n} 張。', yoriRel: '接著讀：', top: '回到頁首',
-        rov: '漂泊者是誰', rvRover: '漂泊者', rvLeader: '殘星會', rvIntroHint: '左邊是漂泊者，右邊是殘星會。點哪一邊的標記，哪一邊就展開。', rvLocked: '後面的劇情裡，還有 {n} 項。', rvNone: '這個進度還沒有可以排上的項目。',
+        rov: '漂泊者是誰', rvRover: '漂泊者', rvLeader: '殘星會', rvIntroHint: '卡片的邊色與浮水印，標出是哪一方的線。', rvLocked: '後面的劇情裡，還有 {n} 項。', rvNone: '這個進度還沒有可以排上的項目。', rvSurface: '水面', rvSeabed: '海底',
         credit: '企劃・監修：橘なるもの ／ 解析・撰寫：Claude（Anthropic）。非官方粉絲網站，遊戲文本版權屬於 Kuro Games。' } };
 const T = k => (UI[S.lang] || UI.ja)[k];
 // evidence chips: up to two stay in view; more fold under one line so reading isn't interrupted
@@ -159,7 +159,7 @@ addEventListener('popstate', e => {
   else if (st.v === 'ess') showEssays(true, st.y);
   else if (st.v === 'yori') showYori(st.tag, true, st.y);
   else if (st.v === 'yorid') showYoriCard(st.id, true, st.y);
-  else if (st.v === 'rover') showRover(true, st.y, st.f);
+  else if (st.v === 'rover') showRover(true, st.y);
 });
 /* progress bar: one group per arc (篇); only one arc shows its acts, the others fold into a single button */
 const arcGroups = () => { const g = []; S.acts.forEach((a, i) => { if (!g.length || g[g.length - 1].arc !== a.arc) g.push({ arc: a.arc, idx: [] }); g[g.length - 1].idx.push(i); }); return g; };
@@ -263,51 +263,75 @@ function showEssays(fromPop, y) {
   page.querySelectorAll('.ev').forEach(el => el.onclick = () => { const [k, n] = el.dataset.ev.split(':'); openEvidence(S.evmap[k][+n], true); });
   window.scrollTo(0, y || 0);
 }
-/* 漂泊者は何者か (2026-12-12, the user's sketch): one band per era, the rover's line on the left, a red double line (time),
-   the Fractsidus line on the right. One side is open (cards), the other is folded (rover = dots, leader = small boxes);
-   pressing a folded item opens that side and brings the same entry into view. 'both' = the text puts the two in one scene:
-   a card across the line. Entries past the reader's progress are only counted. */
-function showRover(fromPop, y, f) {
-  f = f === 'rover' ? 'rover' : 'leader';
-  if (!fromPop) navTo({ v: 'rover', f });
+/* 漂泊者は何者か: one band per era, one line of cards (user 2026-12-13: the two-line layout had few crossings and made
+   readers switch sides). A card's side shows as its left edge (ink = rover, wine = Fractsidus) and a faint watermark of
+   the side's mark; 'both' carries both. Entries past the reader's progress are only counted. */
+function showRover(fromPop, y) {
+  if (!fromPop) navTo({ v: 'rover' });
   const page = app.querySelector('#page'); S.panels = []; renderPanels(); S.evmap = {};
   const E = S.rover || { eras: [], entries: [] };
   const open = E.entries.filter(e => e.reveal <= S.progress), locked = E.entries.length - open.length;
+  // threads (user 2026-12-13): a line in the right margin ties cards whose events the text links across the two sides
+  const ths = (E.threads || []).filter(t => t.reveal <= S.progress).map((t, i) => ({ ...t, i: i % 4 }));
   const item = e => {
     const k = 'r' + Object.keys(S.evmap).length; S.evmap[k] = e.evidence;
+    const mine = ths.filter(t => t.cards.includes(e.id));
+    const tags = mine.length ? `<div class="rv-ths">${mine.map(t => `<button class="rv-th th${t.i}" data-t="${esc(t.id)}">${esc(t.label)}</button>`).join('')}</div><p class="rv-note" hidden></p>` : '';
     const card = `<div class="rv-card"><div class="rv-t">${badge(e.confidence)}${esc(e.title)}</div>
-      <div class="rv-b">${e.body.map(t => `<p>${esc(t)}</p>`).join('')}</div>${evChips(e.evidence, k)}</div>`;
-    return `<div class="rv-item ${e.side}" id="rv-${esc(e.id)}">${e.side === 'both' ? '' : `<button class="rv-mini" data-side="${e.side}" data-id="${esc(e.id)}" title="${esc(e.title)}"><span class="rv-mk"></span><span class="rv-mt">${esc(e.title)}</span></button>`}${card}</div>`;
+      <div class="rv-b">${e.body.map(t => `<p>${esc(t)}</p>`).join('')}</div>${evChips(e.evidence, k)}${tags}</div>`;
+    return `<div class="rv-item ${e.side}" id="rv-${esc(e.id)}">${card}</div>`;
   };
-  const bands = E.eras.map(era => {
-    const es = open.filter(e => e.era === era.id); if (!es.length) return '';
-    const side = s => es.filter(e => e.side === s).map(item).join(''), both = side('both');
-    return `<section class="rv-era"><h2 class="rv-eh"><span>${esc(era.label)}</span></h2>
-      <div class="rv-row"><div class="rv-col rv-L">${side('rover')}</div><div class="rv-axis" aria-hidden="true"></div><div class="rv-col rv-R">${side('leader')}</div></div>
-      ${both ? `<div class="rv-row rv-brow"><div class="rv-axis" aria-hidden="true"></div><div class="rv-both">${both}</div></div>` : ''}</section>`;
+  // the sea (user 2026-12-13): the present is the surface, the past lies deeper; bands with no time ('floor': who,
+  // undated) rest on the sea floor. Depth d (0 surface … 1 floor) tints each band; deep bands switch to light text.
+  const seq = [...E.eras.filter(x => !x.floor).reverse(), ...E.eras.filter(x => x.floor).reverse()]
+    .filter(era => open.some(e => e.era === era.id));
+  const bands = seq.map((era, i) => {
+    const es = open.filter(e => e.era === era.id);
+    const d = era.depth != null ? era.depth / 100 : seq.length > 1 ? i / (seq.length - 1) : 0;
+    const tag = i === 0 ? T('rvSurface') : era.floor && !seq[i - 1].floor ? T('rvSeabed') : '';
+    return `<section class="rv-era${d >= 0.5 ? ' dk' : ''}${era.floor ? ' floor' : ''}" style="--d:${Math.round(d * 100)}%"><h2 class="rv-eh">${tag ? `<span class="rv-tag">${tag}</span>` : ''}<span>${esc(era.label)}</span></h2>
+      <div class="rv-list">${es.map(item).join('')}</div></section>`;
   }).join('');
-  page.innerHTML = `<p><button id="back">${T('back')}</button></p><h1>${T('rov')}</h1>${E.intro ? `<p class="rv-intro">${esc(E.intro)}</p>` : ''}<p class="rv-hint">${T('rvIntroHint')}</p>
-    <div class="rv" data-f="${f}"><div class="rv-legend"><button data-f="rover"><span class="rv-mk"></span>${T('rvRover')}</button><span class="rv-axis" aria-hidden="true"></span><button data-f="leader"><span class="rv-mk"></span>${T('rvLeader')}</button></div>
-    ${bands || `<p class="empty">${T('rvNone')}</p>`}</div>` + (locked ? `<p class="yori-locked">${T('rvLocked').replace('{n}', locked)}</p>` : '');
-  const rv = page.querySelector('.rv');
-  const setF = (nf, id) => {
-    if (rv.dataset.f === nf) return;
-    // fade out, swap the layout in one step, fade in: animating the column widths showed cards squeezed into the
-    // narrow column for a moment (user 2026-12-12)
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const swap = () => {
-      const el = id && page.querySelector('#rv-' + CSS.escape(id));
-      rv.dataset.f = nf; try { history.replaceState({ v: 'rover', f: nf }, ''); } catch (e) {}
-      if (el) { const hh = (app.querySelector('header') || {}).offsetHeight || 52, lg = rv.querySelector('.rv-legend').offsetHeight;
-        scrollTo(0, el.getBoundingClientRect().top + scrollY - hh - lg - 12); }
-      rv.classList.remove('fading');
-    };
-    if (still) return swap();
-    rv.classList.add('fading'); setTimeout(swap, 140);
-  };
-  page.querySelectorAll('.rv-mini').forEach(b => b.onclick = () => setF(b.dataset.side, b.dataset.id));
-  page.querySelectorAll('.rv-legend button').forEach(b => b.onclick = () => setF(b.dataset.f));
+  const key = s => `<span class="rv-key ${s}"><span class="rv-mk"></span>${T(s === 'rover' ? 'rvRover' : 'rvLeader')}</span>`;
+  page.innerHTML = `<p><button id="back">${T('back')}</button></p><h1>${T('rov')}</h1>${E.intro ? `<p class="rv-intro">${esc(E.intro)}</p>` : ''}
+    <p class="rv-hint">${key('rover')}${key('leader')}<span>${T('rvIntroHint')}</span></p>
+    <div class="rv">${locked ? `<p class="yori-locked rv-above">${T('rvLocked').replace('{n}', locked)}</p>` : ''}
+    ${bands ? `<div class="rv-sea" style="--lanes:${ths.length}">${bands}<svg class="rv-lines" aria-hidden="true"></svg></div>` : `<p class="empty">${T('rvNone')}</p>`}</div>`;
   page.querySelector('#back').onclick = goBack;
+  const sea = page.querySelector('.rv-sea');
+  if (S.rvObs) S.rvObs.disconnect();
+  if (sea && ths.length) {
+    const svg = sea.querySelector('.rv-lines'), NS = 'http://www.w3.org/2000/svg';
+    // each thread gets a lane in the right margin: a stub from every card's edge to the lane, joined by one vertical line
+    const draw = () => {
+      const box = sea.getBoundingClientRect(), W = box.width, gap = W < 600 ? 7 : 10;
+      svg.setAttribute('viewBox', `0 0 ${W} ${box.height}`); svg.replaceChildren();
+      ths.forEach((t, k) => {
+        const pts = t.cards.map(id => sea.querySelector('#rv-' + CSS.escape(id) + ' .rv-card')).filter(Boolean).map(c => {
+          const r = c.getBoundingClientRect(); return { x: r.right - box.left, y: r.top - box.top + 22 };
+        }).sort((a, b) => a.y - b.y);
+        if (pts.length < 2) return;
+        const x = W - 8 - k * gap, g = document.createElementNS(NS, 'g');
+        g.setAttribute('class', `th${t.i}${sea.dataset.hl === t.id ? ' on' : ''}`); g.dataset.t = t.id;
+        const d = `M${x} ${pts[0].y}V${pts[pts.length - 1].y}` + pts.map(p => `M${p.x} ${p.y}H${x}`).join('');
+        const path = document.createElementNS(NS, 'path'); path.setAttribute('d', d); g.append(path);
+        pts.forEach(p => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', 3.5); g.append(c); });
+        svg.append(g);
+      });
+    };
+    S.rvObs = new ResizeObserver(draw); S.rvObs.observe(sea); draw();
+    // a thread's tag shows its note under the card and brings that thread forward; pressing it again lets go
+    page.querySelectorAll('.rv-th').forEach(b => b.onclick = () => {
+      const t = ths.find(x => x.id === b.dataset.t), note = b.closest('.rv-card').querySelector('.rv-note');
+      const on = sea.dataset.hl !== t.id || note.hidden;
+      page.querySelectorAll('.rv-note').forEach(n => { n.hidden = true; });
+      page.querySelectorAll('.rv-th').forEach(x => x.classList.toggle('on', on && x.dataset.t === t.id));
+      page.querySelectorAll('.rv-item').forEach(it => it.classList.toggle('hl', on && t.cards.includes(it.id.slice(3))));
+      svg.querySelectorAll('g').forEach(g => g.classList.toggle('on', on && g.dataset.t === t.id));
+      if (on) { note.textContent = t.note; note.className = `rv-note th${t.i}`; note.hidden = false; sea.dataset.hl = t.id; }
+      else delete sea.dataset.hl;
+    });
+  }
   page.querySelectorAll('.ev').forEach(el => el.onclick = () => { const [k, n] = el.dataset.ev.split(':'); openEvidence(S.evmap[k][+n], true); });
   window.scrollTo(0, y || 0);
 }
