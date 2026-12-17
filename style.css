@@ -344,6 +344,13 @@ article.yori > .yori-tags { margin: 0 0 4px; }
 #drawer[hidden], #drawer-bg[hidden] { display: none; }
 #drawer a { display: block; padding: 12px 16px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 15px; }
 #drawer a:hover { background: var(--acc-bg); color: var(--acc); }
+/* language + 星間飛行 as two small icon buttons at the drawer's foot (2026-12-18) */
+#drawer .drawer-icons { margin-top: auto; display: flex; gap: 8px; padding: 12px 8px 0; border-top: 1px solid var(--line2); }
+#drawer .ico { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line2); border-radius: 10px; background: none; color: var(--ink); cursor: pointer; padding: 0; }
+#drawer .ico:hover { background: var(--acc-bg); color: var(--acc); }
+#drawer .ico svg path { fill: none; }
+#drawer .ico[aria-checked="true"] { color: var(--acc); border-color: var(--acc); }
+#drawer .ico[aria-checked="true"] svg path { fill: currentColor; }
 /* highlight -> character analysis link (symbol only) */
 .xan { margin-left: 8px; padding: 0 6px; border: none; background: none; color: var(--gold); font-size: 15px; line-height: 1.4; cursor: pointer; vertical-align: baseline; }
 .xan:hover, .xan:focus-visible { color: var(--acc); }
