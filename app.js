@@ -8,9 +8,9 @@ const UI = {
         mys: '謎', mysRec: '謎の記録', notYet: 'この進度ではまだ表示できません。', profile: '人物紹介', curAct: '（現在の幕まで）', noProfile: 'この進度ではまだ紹介がありません。',
         idxTitle: '索引（この進度まで）', resolved: '解決', ongoing: '継続中', openedAt: ' で提示', clues: '手がかり', unit: '件', none: 'まだありません。', people: '人物', firstAt: ' で初登場',
         line: '本文', ctx: '前後の文脈', jaFallback: '', fail: '読み込みに失敗しました', mt: '',
-        ppl: '人物考察', pplTitle: '人物考察（この進度まで）', tabPlay: '主要人物', tabOther: 'その他の人物', bio: '人物の歩み（本文の整理）', anN: '考察', noAn: 'この人物の考察はまだありません。', back: '← 幕に戻る', spoil: 'この先は、現在の進度より後の内容を含む可能性があります（クリックで開く）', more: '推理を読む', charPage: '人物ページを開く', noChars: 'この進度ではまだ表示できる人物がいません。', since: ' から', loading: '読み込み中…', analysis: '考察', offMain: '本編では未登場（活動・地域任務など）', evN: '根拠を見る',
+        ppl: '人物考察', pplTitle: '人物考察（この進度まで）', tabPlay: '主要人物', tabOther: 'その他の人物', bio: '人物の歩み（本文の整理）', anN: '考察', noAn: 'この人物の考察はまだありません。', back: '← 幕に戻る', backList: '← 人物一覧へ', backYori: '← 寄り道の一覧へ', backChar: '← 人物ページに戻る', backYorid: '← 寄り道に戻る', backEss: '← 章のことばへ', backRover: '← 漂泊者は何者かへ', spoil: 'この先は、現在の進度より後の内容を含む可能性があります（クリックで開く）', more: '推理を読む', charPage: '人物ページを開く', noChars: 'この進度ではまだ表示できる人物がいません。', since: ' から', loading: '読み込み中…', analysis: '考察', offMain: '本編では未登場（活動・地域任務など）', evN: '根拠を見る',
         ess: '章のことば', essTitle: '章のことば', essRead: '編者の読み', essHow: 'この読みについて', essSrc: '出典', essEv: '根拠の台詞', about: 'このサイトについて', yori: '寄り道', yoriEv: 'ゲームの中の根拠', yoriSrc: '出典', yoriAll: 'すべて', yoriNone: 'まだ読めるカードがありません。', yoriLocked: 'この先の物語に、あと {n} 枚あります。', yoriRel: 'あわせて読む：', top: 'ページの先頭へ',
-        rov: '漂泊者は何者か', rvRover: '漂泊者', rvLeader: '残星組織', rvIntroHint: '札の縁と透かしの印で、どちらの線かを示します。', rvLocked: 'この先の物語に、あと {n} 項目あります。', rvNone: 'この進度では、まだ並べられる項目がありません。', rvPopCards: 'この線がつなぐ札（浅い順）', rvLetGo: '強調を外す', rvSurface: '水面', rvSeabed: '海底',
+        rov: '漂泊者は何者か', rvRover: '漂泊者', rvLeader: '残星組織', rvIntroHint: '札の縁と透かしの印で、どちらの線かを示します。', rvLocked: 'この先の物語に、あと {n} 項目あります。', rvNone: 'この進度では、まだ並べられる項目がありません。', rvPopCards: 'この線がつなぐ札（浅い順）', rvLetGo: '強調を外す', share: '共有', copied: 'リンクをコピーしました', deepLocked: 'この内容は {a} までの物語に触れます。いまの進度ではまだ表示されません。', deepShow: 'この札だけ見る', rvSurface: '水面', rvSeabed: '海底',
         credit: '企画・監修：橘なるもの ／ 解析・執筆：Claude（Anthropic）。非公式のファンサイトです。ゲーム本文の著作権は Kuro Games に帰属します。' },
   zh: { site: '鳴潮 劇情解析', arc: '今州篇', intro: '依據遊戲文本引用的劇情解析。選擇遊戲進度後，只會顯示到該幕為止的內容。', where: '你玩到哪裡了？',
         lang: '語言', read: '以這個進度閱讀', later: '之後可以在上方變更進度', index: '索引', setp: '變更進度', locked: '尚未遊玩的幕（點擊以更新進度）',
@@ -20,9 +20,9 @@ const UI = {
         mys: '謎', mysRec: '謎題紀錄', notYet: '這個進度還不能顯示。', profile: '人物介紹', curAct: '（到目前這一幕）', noProfile: '這個進度還沒有介紹。',
         idxTitle: '索引（到目前進度）', resolved: '已解開', ongoing: '進行中', openedAt: ' 提出', clues: '線索', unit: ' 條', none: '還沒有。', people: '人物', firstAt: ' 初登場',
         line: '遊戲文本', ctx: '前後文', jaFallback: '（此句沒有官方中文對照，顯示日文原句）', fail: '載入失敗', mt: '說明文字為機器翻譯（日文版為原稿），遊戲台詞為官方中文版。',
-        ppl: '人物考察', pplTitle: '人物考察（到目前進度）', tabPlay: '主要人物', tabOther: '其他人物', bio: '人物經歷（文本整理）', anN: '考察', noAn: '這個人物還沒有考察。', back: '← 回到劇情', spoil: '以下內容可能含有目前進度之後的劇透（點擊展開）', more: '閱讀推理', charPage: '開啟人物頁面', noChars: '這個進度還沒有可以顯示的人物。', since: ' 起', loading: '載入中…', analysis: '考察', offMain: '主線未登場（活動、地區任務等）', evN: '查看根據',
+        ppl: '人物考察', pplTitle: '人物考察（到目前進度）', tabPlay: '主要人物', tabOther: '其他人物', bio: '人物經歷（文本整理）', anN: '考察', noAn: '這個人物還沒有考察。', back: '← 回到劇情', backList: '← 回到人物一覽', backYori: '← 回到繞個路一覽', backChar: '← 回到人物頁', backYorid: '← 回到繞個路', backEss: '← 回到章之語', backRover: '← 回到漂泊者是誰', spoil: '以下內容可能含有目前進度之後的劇透（點擊展開）', more: '閱讀推理', charPage: '開啟人物頁面', noChars: '這個進度還沒有可以顯示的人物。', since: ' 起', loading: '載入中…', analysis: '考察', offMain: '主線未登場（活動、地區任務等）', evN: '查看根據',
         ess: '章之語', essTitle: '章之語', essRead: '編者的解讀', essHow: '關於這個解讀', essSrc: '出處', essEv: '依據的台詞', about: '關於本站', yori: '繞個路', yoriEv: '遊戲裡的依據', yoriSrc: '出處', yoriAll: '全部', yoriNone: '目前還沒有可以閱讀的卡片。', yoriLocked: '後面的劇情裡，還有 {n} 張。', yoriRel: '接著讀：', top: '回到頁首',
-        rov: '漂泊者是誰', rvRover: '漂泊者', rvLeader: '殘星會', rvIntroHint: '卡片的邊色與浮水印，標出是哪一方的線。', rvLocked: '後面的劇情裡，還有 {n} 項。', rvNone: '這個進度還沒有可以排上的項目。', rvPopCards: '這條線串起的卡片（由淺到深）', rvLetGo: '取消強調', rvSurface: '水面', rvSeabed: '海底',
+        rov: '漂泊者是誰', rvRover: '漂泊者', rvLeader: '殘星會', rvIntroHint: '卡片的邊色與浮水印，標出是哪一方的線。', rvLocked: '後面的劇情裡，還有 {n} 項。', rvNone: '這個進度還沒有可以排上的項目。', rvPopCards: '這條線串起的卡片（由淺到深）', rvLetGo: '取消強調', share: '分享', copied: '已複製連結', deepLocked: '這個內容涉及 {a} 為止的劇情，目前的進度還不會顯示。', deepShow: '只看這張卡', rvSurface: '水面', rvSeabed: '海底',
         credit: '企劃・監修：橘なるもの ／ 解析・撰寫：Claude（Anthropic）。非官方粉絲網站，遊戲文本版權屬於 Kuro Games。' } };
 const T = k => (UI[S.lang] || UI.ja)[k];
 // evidence chips: up to two stay in view; more fold under one line so reading isn't interrupted
@@ -46,11 +46,65 @@ async function init() {
   try { S.langs = (await getJSON('data/langs.json')).langs; } catch (e) {}
   restore();
   try { const ql = new URLSearchParams(location.search).get('lang'); if (ql) S.lang = ql; } catch (e) {}   // ?lang=zh from the static /zh/ page
+  try { S.deep = new URLSearchParams(location.search).get('c'); } catch (e) {}   // ?c=rover:<id> from a shared card's page
   if (!S.langs.includes(S.lang)) S.lang = 'ja';
   await loadLang();
   document.documentElement.lang = S.lang === 'zh' ? 'zh-Hant' : 'ja';
   if (S.progress == null) return showStart();
-  await loadBundles(); S.cur = Math.min(S.cur, S.progress); render(); try { history.replaceState({ v: 'act', cur: S.cur }, ''); } catch (e) {}
+  await loadBundles(); S.cur = Math.min(S.cur, S.progress); render(); try { history.replaceState({ v: 'act', cur: S.cur }, '', urlFor({ v: 'act', cur: S.cur })); } catch (e) {}
+  openDeep();
+}
+/* an address from outside (?c=…, 2026-12-17): open that view with its category's main page behind it in the history,
+   so "back" climbs to the list (a character → the character list, a 寄り道 card → the 寄り道 list). Something past the
+   reader's progress is not opened: say how far it reaches (a 漂泊者 card can still be read alone, progress untouched). */
+function openDeep() {
+  const d = S.deep; if (!d) return; S.deep = null;
+  const i = d.indexOf(':'), kind = i < 0 ? d : d.slice(0, i), id = i < 0 ? '' : d.slice(i + 1);
+  const locked = k => { const a = S.acts[k]; modal(`<p>${esc(T('deepLocked').replace('{a}', `${a.arc} ${a.short}「${a.title}」`))}</p>`, [[T('close'), null]]); };
+  if (kind === 'act') { const k = S.acts.findIndex(a => a.id === id); if (k > S.progress) locked(k); else if (k >= 0) go(k); return; }
+  if (kind === 'list') return showCharList(id || undefined);
+  if (kind === 'char') {
+    const c = (S.cidx || []).find(x => x.name === id); if (!c) return;
+    if (c.unlock > S.progress) return locked(c.unlock);
+    showCharList(c.kind === 'playable' || (c.an || []).some(r => r <= S.progress) ? 'play' : 'other'); return showCharPage(id);
+  }
+  if (kind === 'yori') return showYori(id);
+  if (kind === 'yorid') {
+    const e = ((S.yori || {}).entries || []).find(x => x.id === id); if (!e) return;
+    if (e.reveal > S.progress) return locked(e.reveal);
+    showYori(); return showYoriCard(id);
+  }
+  if (kind === 'ess') return showEssays();
+  if (kind !== 'rover' || !S.rover) return;
+  showRover();
+  const e = id && S.rover.entries.find(x => x.id === id); if (!e) return;
+  if (e.reveal > S.progress) {
+    const a = S.acts[e.reveal];
+    return modal(`<p>${esc(T('deepLocked').replace('{a}', `${a.arc} ${a.short}「${a.title}」`))}</p>`, [[T('close'), null], [T('deepShow'), () =>
+      modal(`<div class="rv-alone ${e.side}"><div class="rv-t">${badge(e.confidence)}${esc(e.title)}</div>${e.body.map(t => `<p>${esc(t)}</p>`).join('')}</div>`, [[T('close'), null]])]]);
+  }
+  requestAnimationFrame(() => { const it = document.getElementById('rv-' + id); if (it) { it.scrollIntoView({ block: 'center' }); it.classList.add('flash'); } });
+}
+/* share a page with much in it (user 2026-12-17: character pages and 寄り道 cards only): the link is its static page
+   (tools/share_cards.py, yori_static.py), which carries a picture for social sites; phones get the share sheet */
+const shareBtn = () => `<button class="pg-share" title="${T('share')}">${SHARE_SVG}<span>${T('share')}</span></button>`;
+function bindShare(page, path, title) {
+  const b = page.querySelector('.pg-share'); if (!b) return;
+  b.onclick = async () => {
+    const url = new URL(path + (S.lang === 'zh' ? 'zh.html' : ''), location.origin + location.pathname.replace(/[^/]*$/, '')).href;
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ title, url }); return; } catch (err) { if (err.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(url); toast(T('copied')); }
+    catch (err) {  // no clipboard (permission, old browser): show the link, selected, to copy by hand
+      modal(`<p><b>${T('share')}</b></p><p><input class="rv-url" readonly value="${esc(url)}"></p>`, [[T('close'), null]]);
+      const inp = document.querySelector('.rv-url'); if (inp) { inp.focus(); inp.select(); }
+    }
+  };
+}
+function toast(msg) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.classList.add('out'), 1600); setTimeout(() => t.remove(), 2100);
 }
 // progress overlay while act data loads (a reader far into the story fetches ~50 files on the first visit)
 function loadingUI(done, total) {
@@ -100,7 +154,7 @@ function showStart() {
     </div>`;
     app.querySelectorAll('.actgrid button').forEach(b => b.onclick = () => { sel = +b.dataset.i; draw(); });
     app.querySelectorAll('input[name=lang]').forEach(r => r.onchange = async () => { S.lang = r.value; await loadLang(); draw(); });
-    app.querySelector('#go').onclick = async () => { S.progress = sel; S.cur = sel; S.panels = []; save(); await loadBundles(); render(); };
+    app.querySelector('#go').onclick = async () => { S.progress = sel; S.cur = sel; S.panels = []; save(); await loadBundles(); render(); openDeep(); };
   };
   draw();
 }
@@ -137,7 +191,7 @@ function render() {
   dr('yori', () => showYori());
   dr('rov', () => showRover());
   dr('idx', () => push({ type: 'index', id: 'index', label: T('index') }, true));
-  dr('lng', async () => { S.lang = S.lang === 'zh' ? 'ja' : 'zh'; S.panels = []; save(); await loadLang(); await loadBundles(); document.documentElement.lang = S.lang === 'zh' ? 'zh-Hant' : 'ja'; render(); });
+  dr('lng', async () => { S.lang = S.lang === 'zh' ? 'ja' : 'zh'; S.panels = []; save(); await loadLang(); await loadBundles(); document.documentElement.lang = S.lang === 'zh' ? 'zh-Hant' : 'ja'; render(); try { history.replaceState({ v: 'act', cur: S.cur }, '', urlFor({ v: 'act', cur: S.cur })); } catch (e) {} });
   setView('act'); renderAct(); renderPanels();
 }
 /* side menu (☰) */
@@ -145,10 +199,23 @@ function openDrawer() { app.querySelector('#drawer').hidden = false; app.querySe
 function closeDrawer() { const d = app.querySelector('#drawer'); if (!d) return; d.hidden = true; app.querySelector('#drawer-bg').hidden = true; app.querySelector('#hamb').setAttribute('aria-expanded', 'false'); }
 /* browser history: act <-> character page / list / essays, so "back" returns to the place being read (scroll included) */
 function leave() { try { history.replaceState(Object.assign({ v: 'act', cur: S.cur }, history.state || {}, { y: scrollY }), ''); } catch (e) {} }
-function navTo(st) { leave(); try { history.pushState(st, ''); } catch (e) {} setView(st.v); }
+function navTo(st) { leave(); st = Object.assign({ from: (history.state && history.state.v) || 'act' }, st); try { history.pushState(st, '', urlFor(st)); } catch (e) {} setView(st.v); }
+/* addresses (user 2026-12-17): each view has its own address (?c=char:名前 …), so the address bar can be copied and
+   opened as it is; ?lang=zh rides along for the Chinese pages */
+function urlFor(st) {
+  const k = st.v === 'act' ? 'act:' + (S.acts[st.cur] ? S.acts[st.cur].id : '') : st.v === 'char' ? 'char:' + st.name : st.v === 'yorid' ? 'yorid:' + st.id
+    : st.v === 'list' ? 'list' + (st.tab ? ':' + st.tab : '') : st.v === 'yori' ? 'yori' + (st.tag ? ':' + st.tag : '') : st.v;
+  const q = new URLSearchParams(); if (S.lang === 'zh') q.set('lang', 'zh'); q.set('c', k);
+  return location.pathname + '?' + q.toString().replace(/%3A/g, ':');
+}
+function restate(p) { try { const st = Object.assign({}, history.state, p); history.replaceState(st, '', urlFor(st)); } catch (e) {} }
+/* the back button names where it leads: the view this one was opened from (a shared address opens with its category's
+   main page behind it, see openDeep) */
+const BACK = { act: 'back', list: 'backList', yori: 'backYori', char: 'backChar', yorid: 'backYorid', ess: 'backEss', rover: 'backRover' };
+const backLabel = () => T(BACK[(history.state && history.state.from) || 'act'] || 'back');
 /* the arc / act bar belongs to the story pages only (user 2026-12-12): other views hide it and the header shrinks */
 function setView(v) { document.documentElement.dataset.view = v || 'act'; const h = app.querySelector('header'); if (h) document.documentElement.style.setProperty('--hh', h.offsetHeight + 'px'); }
-const goBack = () => (history.state && history.state.v !== 'act' && history.length > 1) ? history.back() : go(S.cur);
+const goBack = () => (history.state && history.state.v !== 'act' && history.state.from && history.length > 1) ? history.back() : go(S.cur);
 addEventListener('popstate', e => {
   const st = e.state; if (!st || !app.querySelector('#page')) return;
   setView(st.v);
@@ -257,7 +324,7 @@ function showEssays(fromPop, y) {
       <details class="ess-how"><summary>${T('essHow')}</summary><p>${esc(e.method)}</p></details>`;
     return `<article class="ess">${e.reveal > S.progress ? `<details class="spoil"><summary>${esc(e.chapter)} — ${T('spoil')}</summary>${body}</details>` : body}</article>`;
   };
-  page.innerHTML = `<p><button id="back">${T('back')}</button></p><h1>${T('essTitle')}</h1><p class="ess-intro">${esc(E.intro || '')}</p>` +
+  page.innerHTML = `<p><button id="back">${backLabel()}</button></p><h1>${T('essTitle')}</h1><p class="ess-intro">${esc(E.intro || '')}</p>` +
     E.entries.map(card).join('');
   page.querySelector('#back').onclick = goBack;
   page.querySelectorAll('.ev').forEach(el => el.onclick = () => { const [k, n] = el.dataset.ev.split(':'); openEvidence(S.evmap[k][+n], true); });
@@ -266,6 +333,7 @@ function showEssays(fromPop, y) {
 /* 漂泊者は何者か: one band per era, one line of cards (user 2026-12-13: the two-line layout had few crossings and made
    readers switch sides). A card's side shows as its left edge (ink = rover, wine = Fractsidus) and a faint watermark of
    the side's mark; 'both' carries both. Entries past the reader's progress are only counted. */
+const SHARE_SVG = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>';
 const RV_SLOTS = 4;  // threads risen into the right margin at once (user 2026-12-14: 3–4)
 function showRover(fromPop, y) {
   if (!fromPop) navTo({ v: 'rover' });
@@ -301,7 +369,7 @@ function showRover(fromPop, y) {
       <div class="rv-list">${es.map(item).join('')}</div></section>`;
   }).join('');
   const key = s => `<span class="rv-key ${s}"><span class="rv-mk"></span>${T(s === 'rover' ? 'rvRover' : 'rvLeader')}</span>`;
-  page.innerHTML = `<p><button id="back">${T('back')}</button></p><h1>${T('rov')}</h1>${E.intro ? `<p class="rv-intro">${esc(E.intro)}</p>` : ''}
+  page.innerHTML = `<p><button id="back">${backLabel()}</button></p><h1>${T('rov')}</h1>${E.intro ? `<p class="rv-intro">${esc(E.intro)}</p>` : ''}
     <p class="rv-hint">${key('rover')}${key('leader')}<span>${T('rvIntroHint')}</span></p>
     <div class="rv">${locked ? `<p class="yori-locked rv-above">${T('rvLocked').replace('{n}', locked)}</p>` : ''}
     ${bands ? `<div class="rv-sea" style="--lanes:${Math.min(lastIn.length, RV_SLOTS)}"><svg class="rv-lines" aria-hidden="true"></svg>${bands}</div>` : `<p class="empty">${T('rvNone')}</p>`}</div>`;
@@ -458,12 +526,12 @@ function showYori(tag, fromPop, y) {
   const tile = e => `<a href="#" class="yori-tile" data-y="${esc(e.id)}"><div class="yori-tt">${esc(e.title)}</div>${e.sub ? `<div class="yori-ts">${esc(e.sub)}</div>` : ''}
     <div class="yori-tags">${e.tags.map(t => `<span>${esc(E.tags[t] || t)}</span>`).join('')}<span class="yori-at">${esc(S.acts[e.reveal] ? S.acts[e.reveal].short : '')}</span></div></a>`;
   const groups = arcGroups().map(g => ({ arc: g.arc, es: shown.filter(e => g.idx.includes(e.reveal)) })).filter(g => g.es.length);
-  page.innerHTML = `<p><button id="back">${T('back')}</button></p><h1 class="yori-h1">${T('yori')}</h1><p class="yori-intro">${esc(E.intro || '')}</p>` +
+  page.innerHTML = `<p><button id="back">${backLabel()}</button></p><h1 class="yori-h1">${T('yori')}</h1><p class="yori-intro">${esc(E.intro || '')}</p>` +
     (used.length > 1 ? `<div class="ctabs yori-filter"><button data-t="" class="${tag ? '' : 'on'}">${T('yoriAll')}</button>${used.map(k => `<button data-t="${esc(k)}" class="${tag === k ? 'on' : ''}">${esc(E.tags[k])}</button>`).join('')}</div>` : '') +
     (groups.length ? groups.map(g => `<h2>${esc(g.arc)}</h2><div class="yori-grid">${g.es.map(tile).join('')}</div>`).join('') : `<p class="empty">${T('yoriNone')}</p>`) +
     (locked ? `<p class="yori-locked">${T('yoriLocked').replace('{n}', locked)}</p>` : '');
   page.querySelector('#back').onclick = goBack;
-  page.querySelectorAll('.yori-filter button').forEach(b => b.onclick = () => { try { history.replaceState({ v: 'yori', tag: b.dataset.t }, ''); } catch (e) {} showYori(b.dataset.t, true); });
+  page.querySelectorAll('.yori-filter button').forEach(b => b.onclick = () => { restate({ tag: b.dataset.t }); showYori(b.dataset.t, true); });
   page.querySelectorAll('.yori-tile').forEach(a => a.onclick = ev => { ev.preventDefault(); showYoriCard(a.dataset.y); });
   window.scrollTo(0, y || 0);
 }
@@ -480,7 +548,7 @@ function showYoriCard(id, fromPop, y) {
     : t.startsWith('> ') ? `<blockquote class="yori-q">${t.slice(2).split('\n').map(l => `<div>${line(l)}</div>`).join('')}</blockquote>`
     : `<p>${esc(t)}</p>`;
   const rel = e.related.map(r => E.entries.find(x => x.id === r)).filter(x => x && x.reveal <= S.progress);
-  page.innerHTML = `<p><button id="back">${T('back')}</button></p>
+  page.innerHTML = `<p class="pg-top"><button id="back">${backLabel()}</button>${shareBtn()}</p>
     <article class="yori"><div class="yori-tags">${e.tags.map(t => `<span>${esc(E.tags[t] || t)}</span>`).join('')}</div>
       <h1 class="yori-t">${esc(e.title)}</h1>${e.sub ? `<div class="yori-sub">${esc(e.sub)}</div>` : ''}
       <div class="yori-body">${e.body.map(block).join('')}</div>
@@ -489,6 +557,7 @@ function showYoriCard(id, fromPop, y) {
     (rel.length ? `<p class="yori-rel">${T('yoriRel')}${rel.map(r => `<a href="#" data-y="${esc(r.id)}">${esc(r.title)}</a>`).join('、')}</p>` : '');
   page.querySelector('#back').onclick = goBack;
   page.querySelectorAll('.ev').forEach(el => el.onclick = () => { const [k, n] = el.dataset.ev.split(':'); openEvidence(S.evmap[k][+n], true); });
+  bindShare(page, `yorimichi/${e.id}/`, e.title);
   page.querySelectorAll('.yori-rel a').forEach(a => a.onclick = ev => { ev.preventDefault(); showYoriCard(a.dataset.y); });
   window.scrollTo(0, y || 0);
 }
@@ -502,12 +571,12 @@ function showCharList(tab, fromPop, y) {
   const byAn = cs => cs.map((c, i) => [c, i]).sort((a, b) => ((an(b[0]) > 0) - (an(a[0]) > 0)) || a[1] - b[1]).map(x => x[0]);
   const groups = arcGroups().map(g => ({ arc: g.arc, cs: byAn(list.filter(c => c.listed !== false && g.idx.includes(c.unlock))) })).concat([{ arc: T('offMain'), cs: byAn(list.filter(c => c.listed === false)) }]).filter(g => g.cs.length);
   const card = c => `<div class="chip cp" data-c="${esc(c.name)}">${icon(c.name)}<div class="tx"><div class="nm">${esc(c.disp || c.name)}</div><div class="no">${esc(c.title)}</div><div class="no">${c.listed !== false ? esc(S.acts[c.unlock].short) + T('firstAt') : ''}${an(c) ? `<span class="anb">${T('anN')} ${an(c)}</span>` : ''}</div></div></div>`;
-  page.innerHTML = `<p><button id="back">${T('back')}</button></p><h1>${T('pplTitle')}</h1>` +
+  page.innerHTML = `<p><button id="back">${backLabel()}</button></p><h1>${T('pplTitle')}</h1>` +
     `<div class="ctabs"><button data-t="play" class="${tab === 'play' ? 'on' : ''}">${T('tabPlay')}</button><button data-t="other" class="${tab === 'other' ? 'on' : ''}">${T('tabOther')}</button></div>` +
     (groups.length ? groups.map(g => `<h2>${esc(g.arc)}</h2><div class="cgrid">${g.cs.map(card).join('')}</div>`).join('')
       : `<p class="empty">${T('noChars')}</p>`);
   page.querySelector('#back').onclick = goBack;
-  page.querySelectorAll('.ctabs button').forEach(b => b.onclick = () => { try { history.replaceState({ v: 'list', tab: b.dataset.t }, ''); } catch (e) {} showCharList(b.dataset.t, true); });
+  page.querySelectorAll('.ctabs button').forEach(b => b.onclick = () => { restate({ tab: b.dataset.t }); showCharList(b.dataset.t, true); });
   page.querySelectorAll('.cp').forEach(el => el.onclick = () => showCharPage(el.dataset.c));
   window.scrollTo(0, y || 0);
 }
@@ -525,7 +594,7 @@ async function showCharPage(name, k, fromPop, y) {
     return groups.length ? evFold(`<div class="evs">${groups.map((g, k) => `<button class="ev" data-ev="${key}:${k}">${esc(g.l)}${g.n > 1 ? ` ×${g.n}` : ''}</button>`).join('')}</div>`) : '';
   };
   const item = (it, key) => `<div class="citem">${badge(it.confidence)}${esc(it.text)}${it.more && c.more[it.more] ? ` <button class="morebtn" data-mo="${esc(it.more)}">${T('more')}</button>` : ''}${reg(key, it.evidence)}</div>`;
-  page.innerHTML = `<p><button id="back">${T('back')}</button> <button id="plist">${T('pplTitle')}</button></p>
+  page.innerHTML = `<p class="pg-top"><button id="back">${backLabel()}</button> <button id="plist">${T('pplTitle')}</button>${shareBtn()}</p>
     <div class="pchar big">${icon(name)}<div><h1>${esc(c.disp || c.name)}</h1><div class="sub">${esc(c.title)}</div></div></div>
     <div class="card"><div class="n">${esc(c.intro)}</div>${reg('intro', c.intro_evidence)}</div>
     ${(c.analysis || []).length ? (() => {
@@ -542,6 +611,7 @@ async function showCharPage(name, k, fromPop, y) {
     }).join('')}</details>`;
   page.querySelector('#back').onclick = goBack;
   page.querySelector('#plist').onclick = () => showCharList();
+  bindShare(page, `c/char/${encodeURIComponent(name)}/`, ((S.cidx || []).find(x => x.name === name) || {}).disp || name);
   page.querySelectorAll('.ev').forEach(el => el.onclick = () => { const [k, n] = el.dataset.ev.split(':'); openEvidence(S.evmap[k][+n], true); });
   page.querySelectorAll('.morebtn[data-mo]').forEach(el => el.onclick = () => moreModal(c, el.dataset.mo));
   page.querySelectorAll('.morebtn[data-an]').forEach(el => el.onclick = () => { const a = c.analysis[+el.dataset.an]; moreModal({ more: { x: a } }, 'x'); });
