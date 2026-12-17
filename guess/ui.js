@@ -249,7 +249,7 @@
     const rival = tr.rival >= 0 ? who(G.data.chars[G.ctx.cand[tr.rival]]).disp : null;   // the result line already says how many questions
     const tiles = [[fmt(t().tLockV, { n: tr.lock }), t().tLock], [pct(st[last].pk), t().tSure], rival ? [rival, fmt(t().tRival, { p: pct(tr.rivalP) })] : [String(last), t().tQ]];
     // Google Fonts serve CJK in unicode-range slices: ask for exactly the glyphs we draw, in both weights
-    const all = [G.data.name, G.data.sub, w.title, w.disp, f.join('／'), res, styName, styLine_, t().styH, tvH, SHOT_URL, t().shotPlay, t().site,
+    const all = [t().c1, fmt(t().lockLabel, { n: tr.lock }), t().startPt, fmt(t().qn, { n: last }), w.title, w.disp, f.join('／'), res, styName, styLine_, t().styH, tvH, SHOT_URL, t().shotPlay, t().site,
       ...tiles.flat(), ...tv.map(x => (x.h || '') + x.t)].join('') + '…0123456789%';
     try { await Promise.race([Promise.all([F(30), F(30, 1)].map(s => document.fonts.load(s, all))), new Promise(r => setTimeout(r, 4000))]); } catch (e) {}
     const img = w.icon ? await new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = `../icons/${w.icon}`; }) : null;
@@ -306,6 +306,25 @@
     g.font = F(26); const sx0 = X + g.measureText(t().styH).width + 18; g.font = F(38, 1); const lx0 = sx0 + g.measureText(styName).width + 18; g.font = F(29);
     if (lx0 + g.measureText(styLine_).width >= X + IW) { y += 50; const yy0 = y; put(yy => text(styLine_, X, yy + yy0 + 6, F(29), '#4a463f')); }
     y += 40;
+    // the candidates narrowing (the page's first line chart): log scale, one line, the lock question dashed
+    {
+      y += 20; const ch = y; wrap(t().c1, F(32, 1), IW, 1).forEach(l => put(yy => text(l, X, yy + ch + 30, F(32, 1), '#1f2328')));
+      const gx = X + 64, gw = IW - 64 - 16, gy = ch + 72, gh = 260, maxE = Math.max(2, st[0].eff);
+      const vy = v => gy + gh - Math.log(Math.max(1, v)) / Math.log(maxE) * gh, vx = i => gx + i / Math.max(1, last) * gw;
+      put(yy => {
+        g.lineWidth = 1.5; g.strokeStyle = '#e6e1d6';
+        [1, 10, 100].filter(v => v <= maxE * 1.05).forEach(v => { const py_ = yy + vy(v); g.beginPath(); g.moveTo(gx, py_); g.lineTo(gx + gw, py_); g.stroke();
+          text(String(v), gx - 14, py_ + 9, F(24), '#6b7078', 'right'); });
+        const lx = vx(tr.lock); g.setLineDash([8, 8]); g.strokeStyle = '#8a8f96'; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(lx, yy + gy - 6); g.lineTo(lx, yy + gy + gh); g.stroke(); g.setLineDash([]);
+        text(fmt(t().lockLabel, { n: tr.lock }), lx + (lx > gx + gw * 0.6 ? -12 : 12), yy + gy + 22, F(24), '#4a463f', lx > gx + gw * 0.6 ? 'right' : 'left');
+        g.beginPath(); st.forEach((s, i) => (i ? g.lineTo : g.moveTo).call(g, vx(i), yy + vy(s.eff))); g.lineWidth = 5; g.strokeStyle = '#2d5b84'; g.lineJoin = 'round'; g.stroke();
+        st.forEach((s, i) => { g.beginPath(); g.arc(vx(i), yy + vy(s.eff), i === tr.lock ? 10 : 7, 0, Math.PI * 2); g.fillStyle = '#2d5b84'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fbfaf6'; g.stroke(); });
+        text(t().startPt, gx, yy + gy + gh + 38, F(23), '#6b7078', 'left');
+        text(fmt(t().qn, { n: last }), gx + gw, yy + gy + gh + 38, F(23), '#6b7078', 'right');
+      });
+      y = gy + gh + 56;
+    }
     // a little more about them: two items at most
     if (tv.length) {
       y += 24; { const yy0 = y; put(yy => { g.fillStyle = '#ddd8cc'; g.fillRect(X, yy + yy0, IW, 2); }); }
@@ -320,20 +339,14 @@
     }
     const paperH = y + 2 * IN - 10;
 
-    // draw: sea, header, paper, footer
-    const HEAD = 150, FOOT = 190, H = PAD + HEAD + paperH + FOOT;
+    // draw: sea, paper, and the address small in the corner (no title: the game's name draws nobody in, 2026-12-18 user)
+    const FOOT = 64, H = PAD + paperH + FOOT;
     cv.height = H;   // resizing clears the canvas; the layout pass above only measured
     const grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, '#1d3248'); grd.addColorStop(1, '#03080e');
     g.fillStyle = grd; g.fillRect(0, 0, W, H);
-    text(G.data.name, PAD + 8, PAD + 86, F(76, 1), '#e9d9a6');
-    g.font = F(76, 1); text(G.data.sub, PAD + 8 + g.measureText(G.data.name).width + 28, PAD + 84, F(28), '#c9d3dd');
-    const py = PAD + HEAD; g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 36; g.shadowOffsetY = 12; rr(PAD, py, W - 2 * PAD, paperH, 28); g.fillStyle = '#fbfaf6'; g.fill(); g.restore();
+    const py = PAD; g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 36; g.shadowOffsetY = 12; rr(PAD, py, W - 2 * PAD, paperH, 28); g.fillStyle = '#fbfaf6'; g.fill(); g.restore();
     ops.forEach(fn => fn(py + IN));
-    const fy = py + paperH;
-    g.font = F(26); const pw = g.measureText(t().shotPlay).width; g.font = F(40, 1); const uw = g.measureText(SHOT_URL).width;
-    const ux = (W - pw - uw) / 2;
-    text(t().shotPlay, ux, fy + 100, F(26), '#c9d3dd'); text(SHOT_URL, ux + pw, fy + 100, F(40, 1), '#e9d9a6');
-    text(t().site, W / 2, fy + 148, F(22), '#8a96a3', 'center');
+    text(SHOT_URL, W - PAD, py + paperH + 44, F(26, 1), '#e9d9a6', 'right');
     return cv;
   }
   function shotBox(cv, text) {
