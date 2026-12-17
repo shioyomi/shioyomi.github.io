@@ -351,6 +351,9 @@ article.yori > .yori-tags { margin: 0 0 4px; }
 #drawer .ico svg path { fill: none; }
 #drawer .ico[aria-checked="true"] { color: var(--acc); border-color: var(--acc); }
 #drawer .ico[aria-checked="true"] svg path { fill: currentColor; }
+#drawer .ico.lng { width: auto; padding: 0 10px; gap: 6px; grid-auto-flow: column; font-size: 14px; color: var(--mut, var(--ink)); }
+#drawer .ico.lng span { opacity: .45; }
+#drawer .ico.lng span.on { opacity: 1; color: var(--acc); font-weight: 700; }
 /* highlight -> character analysis link (symbol only) */
 .xan { margin-left: 8px; padding: 0 6px; border: none; background: none; color: var(--gold); font-size: 15px; line-height: 1.4; cursor: pointer; vertical-align: baseline; }
 .xan:hover, .xan:focus-visible { color: var(--acc); }

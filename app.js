@@ -178,7 +178,7 @@ function render() {
       <a href="#" id="setp">${T('setp')}</a>
       <a href="about/${S.lang === 'zh' ? 'zh.html' : ''}">${T('about')}</a>
       <div class="drawer-icons">
-        ${S.langs.length > 1 ? `<button type="button" id="lng" class="ico" aria-label="${S.lang === 'zh' ? '日本語' : '中文'}" title="${S.lang === 'zh' ? '日本語' : '中文'}">${ICO_LANG}</button>` : ''}
+        ${S.langs.length > 1 ? `<button type="button" id="lng" class="ico lng" aria-label="${S.lang === 'zh' ? '日本語' : '中文'}" title="${S.lang === 'zh' ? '日本語' : '中文'}"><span${S.lang === 'zh' ? ' class="on"' : ''}>中</span><span${S.lang === 'zh' ? '' : ' class="on"'}>日</span></button>` : ''}
         <button type="button" id="thm" class="ico" role="switch" aria-checked="${starOn()}" aria-label="${T('star')}" title="${starLabel()}">${ICO_STAR}</button>
       </div>
     </nav>
@@ -188,13 +188,21 @@ function render() {
   app.querySelector('#drawer-bg').onclick = closeDrawer;
   const dr = (id, f) => { const el = app.querySelector('#' + id); if (el) el.onclick = e => { e.preventDefault(); closeDrawer(); f(e); }; };
   dr('setp', () => showStart());
-  dr('thm', () => { setStar(!starOn()); const a = app.querySelector('#thm'); if (a) { a.title = starLabel(); a.setAttribute('aria-checked', starOn()); } });   // 星間飛行（2026-11-17）
+  // the two icon buttons act in place and leave the drawer open (2026-12-18, user)
+  app.querySelector('#thm').onclick = () => { setStar(!starOn()); const a = app.querySelector('#thm'); a.title = starLabel(); a.setAttribute('aria-checked', starOn()); };   // 星間飛行（2026-11-17）
   dr('ppl', () => showCharList());
   dr('ess', () => showEssays());
   dr('yori', () => showYori());
   dr('rov', () => showRover());
   dr('idx', () => push({ type: 'index', id: 'index', label: T('index') }, true));
-  dr('lng', async () => { S.lang = S.lang === 'zh' ? 'ja' : 'zh'; S.panels = []; save(); await loadLang(); await loadBundles(); document.documentElement.lang = S.lang === 'zh' ? 'zh-Hant' : 'ja'; render(); try { history.replaceState({ v: 'act', cur: S.cur }, '', urlFor({ v: 'act', cur: S.cur })); } catch (e) {} });
+  const lng = app.querySelector('#lng');
+  if (lng) lng.onclick = async () => {
+    const st = Object.assign({ v: 'act', cur: S.cur }, history.state || {}, { y: scrollY });
+    S.lang = S.lang === 'zh' ? 'ja' : 'zh'; S.panels = []; save(); await loadLang(); await loadBundles();
+    document.documentElement.lang = S.lang === 'zh' ? 'zh-Hant' : 'ja';
+    render(); showState(st); try { history.replaceState(st, '', urlFor(st)); } catch (e) {}
+    openDrawer(); const b = app.querySelector('#lng'); if (b) b.focus();
+  };
   setView('act'); renderAct(); renderPanels();
 }
 /* side menu (☰) */
@@ -221,8 +229,11 @@ function setView(v) { document.documentElement.dataset.view = v || 'act'; const 
 const goBack = () => (history.state && history.state.v !== 'act' && history.state.from && history.length > 1) ? history.back() : go(S.cur);
 addEventListener('popstate', e => {
   const st = e.state; if (!st || !app.querySelector('#page')) return;
-  setView(st.v);
-  closeDrawer(); closeTip();
+  closeDrawer(); showState(st);
+});
+/* show the view a history state names (back/forward, and the language switch re-showing the same place) */
+function showState(st) {
+  setView(st.v); closeTip();
   if (st.v === 'act') { S.cur = st.cur; S.openArc = null; S.panels = []; fold(); renderAct(); renderPanels(); renderBar(); requestAnimationFrame(() => scrollTo(0, st.y || 0)); }
   else if (st.v === 'char') showCharPage(st.name, st.k, true, st.y);
   else if (st.v === 'list') showCharList(st.tab, true, st.y);
@@ -230,7 +241,7 @@ addEventListener('popstate', e => {
   else if (st.v === 'yori') showYori(st.tag, true, st.y);
   else if (st.v === 'yorid') showYoriCard(st.id, true, st.y);
   else if (st.v === 'rover') showRover(true, st.y);
-});
+}
 /* progress bar: one group per arc (篇); only one arc shows its acts, the others fold into a single button */
 const arcGroups = () => { const g = []; S.acts.forEach((a, i) => { if (!g.length || g[g.length - 1].arc !== a.arc) g.push({ arc: a.arc, idx: [] }); g[g.length - 1].idx.push(i); }); return g; };
 function renderBar() {
@@ -817,8 +828,7 @@ go = viaVT(go); showCharPage = viaVT(showCharPage); showCharList = viaVT(showCha
 const starOn = () => document.documentElement.dataset.theme === 'dark';
 const starLabel = () => '✦ ' + T('star') + '　' + (starOn() ? 'ON' : 'OFF');
 // the drawer's two small icon buttons (2026-12-18, user: the menu grew; language and theme need no words):
-// a globe for the other language, a four-pointed star for 星間飛行 (filled while ON, see .ico[aria-checked])
-const ICO_LANG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>';
+// 中／日 for the language (the current one lit), a four-pointed star for 星間飛行 (filled while ON, see .ico[aria-checked])
 const ICO_STAR = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4L12 21.5l-2.4-7.1L2.5 12l7.1-2.4z"/></svg>';
 function setStar(on) {
   document.documentElement.dataset.theme = on ? 'dark' : 'light';
