@@ -29,6 +29,8 @@
         idk: ['霧の中の人', '答えの半分は霧の中。'], mid: ['堅実派', '確かなことは確かに、迷うところは迷う。'],
         troll: ['見破られたいたずら者', '……次はちゃんと誰かを思い浮かべてね。'] },
       shareSty: '（答え方：{s}）',
+      save: '画像を保存', copyImg: '画像をコピー', shareImg: '画像を共有', copyText: '文字だけコピー', close: '閉じる', imgCopied: '画像をコピーしました',
+      shotHint: '画像を長押し（右クリック）でも保存できます。', shotPlay: '遊ぶ：',
     },
     zh: {
       lead: '在心裡想一個人物，我只靠提問來猜。', pool: '對象是本站人物頁裡的人（只限目前進度能讀到的人）。',
@@ -55,6 +57,8 @@
         idk: ['霧中人', '一半的答案都藏在霧裡。'], mid: ['穩健派', '確定的就說確定，拿不準的就保留。'],
         troll: ['被識破的搗蛋鬼', '……下次記得真的想一個人喔。'] },
       shareSty: '（答題風格：{s}）',
+      save: '儲存圖片', copyImg: '複製圖片', shareImg: '分享圖片', copyText: '只複製文字', close: '關閉', imgCopied: '已複製圖片',
+      shotHint: '也可以長按（右鍵）圖片另存。', shotPlay: '來玩：',
     },
   };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -221,7 +225,143 @@
       <p class="acts"><button class="big sub" id="sh">${t().share}</button> <button class="big sub" id="ag">${t().again}</button></p>`;
     $g.insertBefore(stats(k), $g.querySelector('.acts'));
     $g.querySelector('#ag').onclick = home;
-    $g.querySelector('#sh').onclick = () => share(fmt(t().shareText, { site: G.data.name, n, who: who(c).disp, ban: bans ? fmt(t().shareBan, { g: bans }) : '' }) + fmt(t().shareSty, { s: sty.name }));
+    const text = fmt(t().shareText, { site: G.data.name, n, who: who(c).disp, ban: bans ? fmt(t().shareBan, { g: bans }) : '' }) + fmt(t().shareSty, { s: sty.name });
+    const btn = $g.querySelector('#sh');
+    btn.onclick = async () => {
+      btn.disabled = true;
+      try { shotBox(await shot(c, k, { n, bans, tv }), text); } catch (e) { console.error(e); share(text); }
+      btn.disabled = false;
+    };
+  }
+
+  /* 結果の画像（2026-12-18 ユーザー）：網址だけでなく一枚の絵で共有する。リンクは描かず、遊び場の網址は文字で置いて
+     見た人が自分で打つ。「もう少しだけ」は頁と同じ順で先頭の 2 条まで、長い条は 6 行で切る。グラフは載せず数字 3 つだけ。 */
+  const SHOT_URL = 'shioyomi.github.io/guess';
+  async function shot(c, k, o) {
+    const W = 1080, PAD = 44, IN = 50, X = PAD + IN, IW = W - 2 * X;
+    const serif = G.lang === 'zh' ? '"Noto Serif TC", "Shippori Mincho", serif' : '"Shippori Mincho", "Noto Serif TC", serif';
+    const F = (px, b) => `${b ? 700 : 500} ${px}px ${serif}`;
+    const w = who(c), f = faces(c), tr = E.trace(G.ctx, G.hist, k), st = tr.steps, last = st.length - 1;
+    const pct = p => (p * 100 >= 10 ? Math.round(p * 100) : (p * 100).toFixed(1)) + '%';
+    const [styName, styLine_] = t().sty[E.style(G.hist, G.trolled)];
+    const res = fmt(o.bans ? t().winBan : t().win, { n: o.n, g: o.bans });
+    const tv = o.tv.slice(0, 2), tvH = fmt(t().tvH, { who: w.disp });
+    const rival = tr.rival >= 0 ? who(G.data.chars[G.ctx.cand[tr.rival]]).disp : null;   // the result line already says how many questions
+    const tiles = [[fmt(t().tLockV, { n: tr.lock }), t().tLock], [pct(st[last].pk), t().tSure], rival ? [rival, fmt(t().tRival, { p: pct(tr.rivalP) })] : [String(last), t().tQ]];
+    // Google Fonts serve CJK in unicode-range slices: ask for exactly the glyphs we draw, in both weights
+    const all = [G.data.name, G.data.sub, w.title, w.disp, f.join('／'), res, styName, styLine_, t().styH, tvH, SHOT_URL, t().shotPlay, t().site,
+      ...tiles.flat(), ...tv.map(x => (x.h || '') + x.t)].join('') + '…0123456789%';
+    try { await Promise.race([Promise.all([F(30), F(30, 1)].map(s => document.fonts.load(s, all))), new Promise(r => setTimeout(r, 4000))]); } catch (e) {}
+    const img = w.icon ? await new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = `../icons/${w.icon}`; }) : null;
+
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = 8;
+    const g = cv.getContext('2d'); g.textBaseline = 'alphabetic';
+    // wrap per character (CJK has no spaces); keep closing punctuation off the start of a line
+    const NOSTART = '、。，．・：；？！）」』】〉》…ー〜';
+    const wrap = (s, font, width, max) => {
+      g.font = font; const out = []; let line = '';
+      for (const ch of s.match(/[A-Za-z0-9.,%\-]+|./gsu) || []) {   // numbers and latin words stay whole
+        if (g.measureText(line + ch).width > width && line && !NOSTART.includes(ch)) {
+          const m = line.match(/[（「『【〈《(]+$/), carry = m && m[0].length < line.length ? m[0] : '';   // and opening brackets off the end of one
+          out.push(line.slice(0, line.length - carry.length)); line = carry + ch;
+        } else line += ch;
+      }
+      if (line) out.push(line);
+      if (max && out.length > max) { out.length = max; let l = out[max - 1]; while (l && g.measureText(l + '…').width > width) l = l.slice(0, -1); out[max - 1] = l + '…'; }
+      return out;
+    };
+    const text = (s, x, y, font, col, align) => { g.font = font; g.fillStyle = col; g.textAlign = align || 'left'; g.fillText(s, x, y); };
+    const rr = (x, y, w_, h, r) => { g.beginPath(); g.roundRect(x, y, w_, h, r); };
+
+    // lay out the paper first, so the sea and the paper can be drawn at their real height
+    const ops = []; let y = 0;
+    const put = fn => ops.push(fn);
+    // card
+    const IC = 184, cardTop = y;
+    put(yy => { g.save(); g.beginPath(); g.arc(X + IC / 2, yy + cardTop + IC / 2, IC / 2, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill();
+      if (img) { g.clip(); const s = Math.max(IC / img.width, IC / img.height); g.drawImage(img, X + IC / 2 - img.width * s / 2, yy + cardTop + IC / 2 - img.height * s / 2, img.width * s, img.height * s); }
+      g.restore(); g.beginPath(); g.arc(X + IC / 2, yy + cardTop + IC / 2, IC / 2, 0, Math.PI * 2); g.lineWidth = 5; g.strokeStyle = '#ddd8cc'; g.stroke(); });
+    const nx = X + IC + 36, nw = IW - IC - 36;
+    const nameL = wrap(w.disp, F(62, 1), nw, 2), titleL = w.title ? wrap(w.title, F(30), nw, 2) : [], facesL = f.length ? wrap(fmt(t().faces, { f: f.join('／') }), F(26), nw, 2) : [];
+    const blockH = titleL.length * 38 + nameL.length * 66 + facesL.length * 32;
+    let by = cardTop + Math.max(0, (IC - blockH) / 2);
+    titleL.forEach(l => { const yy0 = by += 44; put(yy => text(l, nx, yy + yy0 - 8, F(30), '#6b7078')); });
+    nameL.forEach(l => { const yy0 = by += 74; put(yy => text(l, nx, yy + yy0 - 12, F(62, 1), '#1f2328')); });
+    facesL.forEach(l => { const yy0 = by += 36; put(yy => text(l, nx, yy + yy0 - 4, F(26), '#6b7078')); });
+    y = Math.max(cardTop + IC, by) + 50;
+    // result
+    wrap(res, F(46, 1), IW).forEach(l => { const yy0 = y += 60; put(yy => text(l, X, yy + yy0 - 10, F(46, 1), '#2d5b84')); });
+    y += 26;
+    // three numbers
+    const TH = 164;
+    const TW = (IW - 2 * 20) / 3, ty = y;
+    tiles.forEach(([v, lab], i) => put(yy => { const tx = X + i * (TW + 20); rr(tx, yy + ty, TW, TH, 16); g.fillStyle = '#f1eee6'; g.fill();
+      const vf = F(Math.min(52, Math.floor(52 * (TW - 28) / Math.max(1, (g.font = F(52, 1), g.measureText(v).width)))), 1); text(v, tx + TW / 2, yy + ty + 66, vf, '#1f2328', 'center');
+      wrap(lab, F(23), TW - 24, 2).forEach((l, j, a) => text(l, tx + TW / 2, yy + ty + (a.length > 1 ? 106 : 116) + j * 30, F(23), '#6b7078', 'center')); }));
+    y += TH + 50;
+    // answer style
+    { const yy0 = y; put(yy => { text(t().styH, X, yy + yy0 + 6, F(26), '#6b665c'); g.font = F(26); const sx = X + g.measureText(t().styH).width + 18;
+      text(styName, sx, yy + yy0 + 8, F(38, 1), '#6b2b3a'); g.font = F(38, 1); const lx = sx + g.measureText(styName).width + 18;
+      if (lx + g.measureText(styLine_).width < X + IW) text(styLine_, lx, yy + yy0 + 6, F(29), '#4a463f'); }); }
+    g.font = F(26); const sx0 = X + g.measureText(t().styH).width + 18; g.font = F(38, 1); const lx0 = sx0 + g.measureText(styName).width + 18; g.font = F(29);
+    if (lx0 + g.measureText(styLine_).width >= X + IW) { y += 50; const yy0 = y; put(yy => text(styLine_, X, yy + yy0 + 6, F(29), '#4a463f')); }
+    y += 40;
+    // a little more about them: two items at most
+    if (tv.length) {
+      y += 24; { const yy0 = y; put(yy => { g.fillStyle = '#ddd8cc'; g.fillRect(X, yy + yy0, IW, 2); }); }
+      y += 30; wrap(tvH, F(35, 1), IW, 2).forEach(l => { const yy0 = y += 48; put(yy => text(l, X, yy + yy0 - 8, F(35, 1), '#1f2328')); });
+      tv.forEach(x => {
+        y += 18; const top = y;
+        if (x.h) wrap(x.h, F(32, 1), IW - 28, 2).forEach(l => { const yy0 = y += 48; put(yy => text(l, X + 28, yy + yy0 - 8, F(32, 1), '#1f2328')); });
+        wrap(x.t, F(30), IW - 28, 6).forEach(l => { const yy0 = y += 48; put(yy => text(l, X + 28, yy + yy0 - 10, F(30), '#33373d')); });
+        const h = y - top; put(yy => { g.fillStyle = '#e9d9a6'; g.fillRect(X, yy + top + 10, 6, h - 8); });
+      });
+      y += 10;
+    }
+    const paperH = y + 2 * IN - 10;
+
+    // draw: sea, header, paper, footer
+    const HEAD = 150, FOOT = 190, H = PAD + HEAD + paperH + FOOT;
+    cv.height = H;   // resizing clears the canvas; the layout pass above only measured
+    const grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, '#1d3248'); grd.addColorStop(1, '#03080e');
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    text(G.data.name, PAD + 8, PAD + 86, F(76, 1), '#e9d9a6');
+    g.font = F(76, 1); text(G.data.sub, PAD + 8 + g.measureText(G.data.name).width + 28, PAD + 84, F(28), '#c9d3dd');
+    const py = PAD + HEAD; g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 36; g.shadowOffsetY = 12; rr(PAD, py, W - 2 * PAD, paperH, 28); g.fillStyle = '#fbfaf6'; g.fill(); g.restore();
+    ops.forEach(fn => fn(py + IN));
+    const fy = py + paperH;
+    g.font = F(26); const pw = g.measureText(t().shotPlay).width; g.font = F(40, 1); const uw = g.measureText(SHOT_URL).width;
+    const ux = (W - pw - uw) / 2;
+    text(t().shotPlay, ux, fy + 100, F(26), '#c9d3dd'); text(SHOT_URL, ux + pw, fy + 100, F(40, 1), '#e9d9a6');
+    text(t().site, W / 2, fy + 148, F(22), '#8a96a3', 'center');
+    return cv;
+  }
+  function shotBox(cv, text) {
+    const url = cv.toDataURL('image/png'), name = `tasokare-${Date.now()}.png`;
+    const blob = new Promise(r => cv.toBlob(r, 'image/png'));
+    const d = document.createElement('div'); d.className = 'shot'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    d.innerHTML = `<div class="shot-in"><img src="${url}" alt="${esc(text)}"><p class="mu">${t().shotHint}</p><p class="shot-b">
+      <button class="big" id="s-sh" hidden>${t().shareImg}</button><a class="big" id="s-dl" href="${url}" download="${name}">${t().save}</a>
+      <button class="big sub" id="s-cp" hidden>${t().copyImg}</button><button class="big sub" id="s-tx">${t().copyText}</button>
+      <button class="big sub" id="s-x">${t().close}</button></p></div>`;
+    document.body.appendChild(d);
+    const close = () => { d.remove(); document.removeEventListener('keydown', esc_); }, esc_ = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', esc_);
+    d.onclick = e => { if (e.target === d) close(); };
+    d.querySelector('#s-x').onclick = close; d.querySelector('#s-x').focus();
+    d.querySelector('#s-tx').onclick = () => share(text);
+    blob.then(b => {
+      if (!b) return;
+      const file = new File([b], name, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        const sb = d.querySelector('#s-sh'); sb.hidden = false;
+        sb.onclick = async () => { try { await navigator.share({ files: [file], text }); } catch (e) {} };
+      }
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        const cb = d.querySelector('#s-cp'); cb.hidden = false;
+        cb.onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); toast(t().imgCopied); } catch (e) { cb.hidden = true; } };
+      }
+    });
   }
 
   function lose() {
