@@ -56,6 +56,15 @@ header .set { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .page h2 { font-size: 16px; font-weight: 600; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
 .syn p { margin: 0 0 8px; }
 .actkey { margin: 10px 0 14px; padding: 8px 12px; border-left: 3px solid var(--gold); background: var(--acc-bg); border-radius: 0 6px 6px 0; font-size: 17px; line-height: 1.6; }
+.mchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.mchip { font-size: 14px; padding: 4px 10px; border-radius: 999px; text-align: left; }
+.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 20px 12px; margin: 0 0 10px; }
+.sheet .sh-t { font-weight: 700; font-size: 18px; }
+.sheet .sh-s { margin: 8px 0 4px; padding: 8px 12px; background: var(--acc-bg); border-radius: 8px; }
+.sheet h4 { margin: 20px 0 6px; font-size: 15px; color: var(--acc); letter-spacing: .04em; }
+.sheet h4 .badge { margin-left: 8px; vertical-align: 1px; }
+.sheet p { margin: 0 0 10px; }
+small.here { margin-left: 8px; font-size: 11px; color: var(--gold); border: 1px solid var(--gold); border-radius: 4px; padding: 0 4px; font-weight: 400; }
 .facts { margin: 0 0 8px; padding-left: 1.2em; }
 .facts li { margin: 0 0 6px; }
 .facts li .evs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; vertical-align: middle; }
