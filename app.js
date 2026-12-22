@@ -290,13 +290,14 @@ function renderAct() {
   const mtitle = m => m.title || (S.fold.M[m.id] ? S.fold.M[m.id].title : m.id);
   // the act sheet (three layers): "## heading〔強推論〕" shows the layer's confidence as a badge after the heading
   const sh = b.sheet, shpara = p => { const m = p.match(/^## (.*?)〔(本文確定|強推論|推測)〕$/); return m ? `<h4>${rich(m[1], sh.evidence)}${badge(m[2])}</h4>` : para(p, sh.evidence); };
+  const shfig = j => (sh.figs || []).filter(f => f.after === j).map(f => { const cap = f[S.lang] || ''; return `<figure class="rfig${f.svg ? ' dia' : ''}">${f.svg ? f.svg[S.lang] || f.svg.ja : `<img src="${esc(f.src)}" alt="${esc(cap)}" loading="lazy">`}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`; }).join('');
   const mcard = (m, k) => `<div class="card click mcard" data-m="${esc(m.id)}"><div class="t"><span class="tag ${m.action}">${ACT_LABEL[S.lang][m.action]}</span>${esc(mtitle(m))}</div>${m.action === 'open' ? `<div class="q">${esc(m.question)}</div>` : ''}<div class="n">${esc(m.note)}</div>${reg('m' + k, m.evidence)}</div>`;
   page.innerHTML = `
     <h1>${esc(a.title)}</h1><div class="sub">${esc(a.chapter)} ${esc(a.act)}</div>
     ${b.key ? `<div class="actkey">${esc(b.key)}</div>` : ''}
     <div class="syn">${b.synopsis.map(s => `<p>${esc(s)}</p>`).join('')}</div>
     ${sh ? `<h2>${T('movedM')}</h2><div class="mchips">${b.mysteries.map(m => `<button class="mchip" data-m="${esc(m.id)}"><span class="tag ${m.action}">${ACT_LABEL[S.lang][m.action]}</span>${esc(mtitle(m))}</button>`).join('')}</div>
-      <h2>${T('sheet')}</h2><div class="sheet"><div class="sh-t">${badge(sh.confidence)}${esc(sh.title)}</div><p class="sh-s">${rich(sh.summary, sh.evidence)}</p>${sh.paragraphs.map(shpara).join('')}${reg('s', sh.evidence)}</div>` : ''}
+      <h2>${T('sheet')}</h2><div class="sheet"><div class="sh-t">${badge(sh.confidence)}${esc(sh.title)}</div><p class="sh-s">${rich(sh.summary, sh.evidence)}</p>${sh.paragraphs.map((p, j) => shpara(p) + shfig(j)).join('')}${reg('s', sh.evidence)}</div>` : ''}
     ${!sh && opens.length ? `<h2>${T('newM')}</h2>${opens.map((m, k) => mcard(m, 'o' + k)).join('')}` : ''}
     ${!sh && advs.length ? `<h2>${T('advM')}</h2>${advs.map((m, k) => mcard(m, 'a' + k)).join('')}` : ''}
     ${!sh && (b.facts || []).length ? `<h2>${T('facts')}</h2><ul class="facts">${b.facts.map((f, k) => `<li><span>${esc(f.text)}</span>${reg('f' + k, f.evidence)}</li>`).join('')}</ul>` : ''}

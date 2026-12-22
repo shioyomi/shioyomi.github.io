@@ -319,6 +319,8 @@ details.evfold > summary:hover { color: var(--gold); }
 .rfig { margin: 14px 0 18px; }
 .rfig img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .rfig figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.rfig.dia { text-align: center; margin: 18px 0 22px; }
+.rfig.dia svg { width: 100%; max-width: 430px; height: auto; font-family: inherit; }
 .yori-fig { margin: 18px 0 22px; text-align: center; }
 .yori-fig svg { width: 100%; max-width: 560px; height: auto; color: var(--ink); }
 .yori-fig figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
