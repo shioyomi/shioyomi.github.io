@@ -544,7 +544,7 @@ function showYori(tag, fromPop, y) {
   const used = Object.keys(E.tags).filter(k => open.some(e => e.tags.includes(k)));
   const shown = open.filter(e => !tag || e.tags.includes(tag));
   const tile = e => `<a href="#" class="yori-tile" data-y="${esc(e.id)}"><div class="yori-tt">${esc(e.title)}</div>${e.sub ? `<div class="yori-ts">${esc(e.sub)}</div>` : ''}
-    <div class="yori-tags">${e.tags.map(t => `<span>${esc(E.tags[t] || t)}</span>`).join('')}<span class="yori-at">${esc(S.acts[e.reveal] ? S.acts[e.reveal].short : '')}</span></div></a>`;
+    <div class="yori-tags">${e.tags.map(t => `<span>${esc(E.tags[t] || t)}</span>`).join('')}<span class="yori-at" title="${esc(S.acts[e.reveal] ? S.acts[e.reveal].short : '')}">${esc(e.at || (S.acts[e.reveal] ? S.acts[e.reveal].short : ''))}</span></div></a>`;
   const groups = arcGroups().map(g => ({ arc: g.arc, es: shown.filter(e => g.idx.includes(e.reveal)) })).filter(g => g.es.length);
   page.innerHTML = `<p><button id="back">${backLabel()}</button></p><h1 class="yori-h1">${T('yori')}</h1><p class="yori-intro">${esc(E.intro || '')}</p>` +
     (used.length > 1 ? `<div class="ctabs yori-filter"><button data-t="" class="${tag ? '' : 'on'}">${T('yoriAll')}</button>${used.map(k => `<button data-t="${esc(k)}" class="${tag === k ? 'on' : ''}">${esc(E.tags[k])}</button>`).join('')}</div>` : '') +
@@ -790,7 +790,7 @@ function panelHtml(p) {
     const e = p.ev;
     return phead(T('line')) + `<div class="quote"><span class="sp">${esc(e.speaker)}</span>${e.ja}</div>` + (S.lang === 'zh' && e.lang === 'ja' ? `<div class="q">${T('jaFallback')}</div>` : '') +
       (e.label ? `<div class="q">${esc(e.label)}</div>` : '') +
-      `<details open><summary>${T('ctx')}</summary><div class="ctx">${e.ctx.map(l => `<div class="l ${l.cur ? 'cur' : ''}"><span class="s">${esc(l.speaker)}</span><span>${l.ja}</span></div>`).join('')}</div></details>` +
+      (e.ctx && e.ctx.length ? `<details open><summary>${T('ctx')}</summary><div class="ctx">${e.ctx.map(l => `<div class="l ${l.cur ? 'cur' : ''}"><span class="s">${esc(l.speaker)}</span><span>${l.ja}</span></div>`).join('')}</div></details>` : '') +
       `<div class="meta">${esc(e.doc_title)}　${esc(e.ref)}</div>`;
   }
   return phead('') + '';
