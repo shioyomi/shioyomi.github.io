@@ -5,8 +5,11 @@
   <url><loc>https://shioyomi.github.io/about/</loc></url>
   <url><loc>https://shioyomi.github.io/about/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/pangu/</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/ameama/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/shishin/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/sanbun/</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/kajo/</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/sokai/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/jinzhou_names/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/blackhole/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/mobius/</loc></url>
@@ -50,14 +53,18 @@
   <url><loc>https://shioyomi.github.io/yorimichi/ginga/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/hypnos/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/faust/</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/gonosen/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/justice/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/loschmidt/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/polemos/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/prometheus/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/pangu/zh.html</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/ameama/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/shishin/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/sanbun/zh.html</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/kajo/zh.html</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/sokai/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/jinzhou_names/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/blackhole/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/mobius/zh.html</loc></url>
@@ -101,6 +108,7 @@
   <url><loc>https://shioyomi.github.io/yorimichi/ginga/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/hypnos/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/faust/zh.html</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/gonosen/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/justice/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/loschmidt/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/polemos/zh.html</loc></url>
