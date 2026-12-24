@@ -294,6 +294,7 @@ function renderAct() {
   const mcard = (m, k) => `<div class="card click mcard" data-m="${esc(m.id)}"><div class="t"><span class="tag ${m.action}">${ACT_LABEL[S.lang][m.action]}</span>${esc(mtitle(m))}</div>${m.action === 'open' ? `<div class="q">${esc(m.question)}</div>` : ''}<div class="n">${esc(m.note)}</div>${reg('m' + k, m.evidence)}</div>`;
   page.innerHTML = `
     <h1>${esc(a.title)}</h1><div class="sub">${esc(a.chapter)} ${esc(a.act)}</div>
+    ${sh && sh.hero ? `<figure class="hero"><img src="${esc(sh.hero.src)}" width="1280" height="720" alt="${esc(sh.hero[S.lang] || '')}"><figcaption>${esc(sh.hero[S.lang] || '')}</figcaption></figure>` : ''}
     ${b.key ? `<div class="actkey">${esc(b.key)}</div>` : ''}
     <div class="syn">${b.synopsis.map(s => `<p>${esc(s)}</p>`).join('')}</div>
     ${sh ? `<h2>${T('movedM')}</h2><div class="mchips">${b.mysteries.map(m => `<button class="mchip" data-m="${esc(m.id)}"><span class="tag ${m.action}">${ACT_LABEL[S.lang][m.action]}</span>${esc(mtitle(m))}</button>`).join('')}</div>
