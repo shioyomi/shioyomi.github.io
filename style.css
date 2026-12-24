@@ -334,13 +334,14 @@ details.evfold > summary:hover { color: var(--gold); }
 h1.yori-t { font-size: 24px; margin: 6px 0 4px; }
 /* list of small cards (story order, grouped by arc) */
 .yori-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 0 0 18px; }
-.yori-tile { display: block; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--acc); border-radius: 6px 12px 12px 6px; padding: 12px 14px; color: inherit; text-decoration: none; }
+.yori-tile { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--acc); border-radius: 6px 12px 12px 6px; padding: 12px 14px; color: inherit; text-decoration: none; }
 .yori-tile:hover { border-color: var(--acc); }
 .yori-tt { font-weight: 600; font-size: 16px; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif TC", serif; }
 .yori-ts { color: var(--muted); font-size: 13px; margin-top: 2px; }
 .yori-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; }
 .yori-tags span { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
 .yori-tags .yori-at { margin-left: auto; border: none; padding: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yori-tile .yori-tags { margin-top: auto; padding-top: 8px; }   /* tags sit on the bottom edge whether the line above wraps or not */
 article.yori > .yori-tags { margin: 0 0 4px; }
 /* where a 寄り道 card was picked up (2026-12-25): bar colour = the filter row's swatch. The five stay apart (OKLab >= 11) under colour-blindness too */
 :root { --soil-main: #2e62be; --soil-comp: #891f40; --soil-side: #3a9c6d; --soil-char: #553780; --soil-item: #925f00; }

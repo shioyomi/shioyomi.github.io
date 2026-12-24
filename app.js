@@ -533,7 +533,7 @@ function showRover(fromPop, y) {
   window.scrollTo(0, y || 0);
 }
 /* 寄り道 (2026-11-19): light reading on real-world works a scene seems to echo. Many small cards, like the character list:
-   the list is in story order, grouped by arc, with tag filters; a card opens on its own page. Cards past the reader's
+   the list is grouped by arc, inside an arc by colour then story order (sorted in build_site.py), with tag filters; a card opens on its own page. Cards past the reader's
    progress are not listed (only counted). Body strings: "## …" small heading, "> …" a quoted block (lines split by \n; a
    leading 「原作：」 label is set apart), else a paragraph. At the bottom, a small "related" link only for unlocked cards. */
 function showYori(tag, fromPop, y, soil) {
