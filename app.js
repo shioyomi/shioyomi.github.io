@@ -9,7 +9,7 @@ const UI = {
         idxTitle: '索引（この進度まで）', resolved: '解決', ongoing: '継続中', openedAt: ' で提示', clues: '手がかり', unit: '件', none: 'まだありません。', people: '人物', firstAt: ' で初登場',
         line: '本文', ctx: '前後の文脈', jaFallback: '', fail: '読み込みに失敗しました', mt: '',
         ppl: '人物考察', pplTitle: '人物考察（この進度まで）', tabPlay: '主要人物', tabOther: 'その他の人物', bio: '人物の歩み（本文の整理）', anN: '考察', noAn: 'この人物の考察はまだありません。', back: '← 幕に戻る', backList: '← 人物一覧へ', backYori: '← 寄り道の一覧へ', backChar: '← 人物ページに戻る', backYorid: '← 寄り道に戻る', backEss: '← 章のことばへ', backRover: '← 漂泊者は何者かへ', spoil: 'この先は、現在の進度より後の内容を含む可能性があります（クリックで開く）', more: '推理を読む', charPage: '人物ページを開く', noChars: 'この進度ではまだ表示できる人物がいません。', since: ' から', loading: '読み込み中…', analysis: '考察', offMain: '本編では未登場（活動・地域任務など）', evN: '根拠を見る',
-        ess: '章のことば', essTitle: '章のことば', essRead: '編者の読み', essHow: 'この読みについて', essSrc: '出典', essEv: '根拠の台詞', about: 'このサイトについて', yori: '寄り道', yoriEv: 'ゲームの中の根拠', yoriSrc: '出典', yoriAll: 'すべて', yoriNone: 'まだ読めるカードがありません。', yoriLocked: 'この先の物語に、あと {n} 枚あります。', yoriRel: 'あわせて読む：', top: 'ページの先頭へ',
+        ess: '章のことば', essTitle: '章のことば', essRead: '編者の読み', essHow: 'この読みについて', essSrc: '出典', essEv: '根拠の台詞', about: 'このサイトについて', yori: '寄り道', yoriEv: 'ゲームの中の根拠', yoriSrc: '出典', yoriAll: 'すべて', yoriSoil: '拾った場所', yoriNone: 'まだ読めるカードがありません。', yoriLocked: 'この先の物語に、あと {n} 枚あります。', yoriRel: 'あわせて読む：', top: 'ページの先頭へ',
         rov: '漂泊者は何者か', guess: '人物当て「誰そ彼」', rvRover: '漂泊者', rvLeader: '残星組織', rvIntroHint: '札の縁と透かしの印で、どちらの線かを示します。', rvLocked: 'この先の物語に、あと {n} 項目あります。', rvNone: 'この進度では、まだ並べられる項目がありません。', rvPopCards: 'この線がつなぐ札（浅い順）', rvLetGo: '強調を外す', share: '共有', copied: 'リンクをコピーしました', deepLocked: 'この内容は {a} までの物語に触れます。いまの進度ではまだ表示されません。', deepShow: 'この札だけ見る', rvSurface: '水面', rvSeabed: '海底',
         credit: '企画・監修：橘なるもの ／ 解析・執筆：Claude（Anthropic）。非公式のファンサイトです。ゲーム本文の著作権は Kuro Games に帰属します。' },
   zh: { site: '鳴潮 劇情解析', arc: '今州篇', intro: '依據遊戲文本引用的劇情解析。選擇遊戲進度後，只會顯示到該幕為止的內容。', where: '你玩到哪裡了？',
@@ -21,7 +21,7 @@ const UI = {
         idxTitle: '索引（到目前進度）', resolved: '已解開', ongoing: '進行中', openedAt: ' 提出', clues: '線索', unit: ' 條', none: '還沒有。', people: '人物', firstAt: ' 初登場',
         line: '遊戲文本', ctx: '前後文', jaFallback: '（此句沒有官方中文對照，顯示日文原句）', fail: '載入失敗', mt: '說明文字為機器翻譯（日文版為原稿），遊戲台詞為官方中文版。',
         ppl: '人物考察', pplTitle: '人物考察（到目前進度）', tabPlay: '主要人物', tabOther: '其他人物', bio: '人物經歷（文本整理）', anN: '考察', noAn: '這個人物還沒有考察。', back: '← 回到劇情', backList: '← 回到人物一覽', backYori: '← 回到繞個路一覽', backChar: '← 回到人物頁', backYorid: '← 回到繞個路', backEss: '← 回到章之語', backRover: '← 回到漂泊者是誰', spoil: '以下內容可能含有目前進度之後的劇透（點擊展開）', more: '閱讀推理', charPage: '開啟人物頁面', noChars: '這個進度還沒有可以顯示的人物。', since: ' 起', loading: '載入中…', analysis: '考察', offMain: '主線未登場（活動、地區任務等）', evN: '查看根據',
-        ess: '章之語', essTitle: '章之語', essRead: '編者的解讀', essHow: '關於這個解讀', essSrc: '出處', essEv: '依據的台詞', about: '關於本站', yori: '繞個路', yoriEv: '遊戲裡的依據', yoriSrc: '出處', yoriAll: '全部', yoriNone: '目前還沒有可以閱讀的卡片。', yoriLocked: '後面的劇情裡，還有 {n} 張。', yoriRel: '接著讀：', top: '回到頁首',
+        ess: '章之語', essTitle: '章之語', essRead: '編者的解讀', essHow: '關於這個解讀', essSrc: '出處', essEv: '依據的台詞', about: '關於本站', yori: '繞個路', yoriEv: '遊戲裡的依據', yoriSrc: '出處', yoriAll: '全部', yoriSoil: '在哪裡撿到的', yoriNone: '目前還沒有可以閱讀的卡片。', yoriLocked: '後面的劇情裡，還有 {n} 張。', yoriRel: '接著讀：', top: '回到頁首',
         rov: '漂泊者是誰', guess: '猜人物「誰そ彼」', rvRover: '漂泊者', rvLeader: '殘星會', rvIntroHint: '卡片的邊色與浮水印，標出是哪一方的線。', rvLocked: '後面的劇情裡，還有 {n} 項。', rvNone: '這個進度還沒有可以排上的項目。', rvPopCards: '這條線串起的卡片（由淺到深）', rvLetGo: '取消強調', share: '分享', copied: '已複製連結', deepLocked: '這個內容涉及 {a} 為止的劇情，目前的進度還不會顯示。', deepShow: '只看這張卡', rvSurface: '水面', rvSeabed: '海底',
         credit: '企劃・監修：橘なるもの ／ 解析・撰寫：Claude（Anthropic）。非官方粉絲網站，遊戲文本版權屬於 Kuro Games。' } };
 const T = k => (UI[S.lang] || UI.ja)[k];
@@ -536,23 +536,27 @@ function showRover(fromPop, y) {
    the list is in story order, grouped by arc, with tag filters; a card opens on its own page. Cards past the reader's
    progress are not listed (only counted). Body strings: "## …" small heading, "> …" a quoted block (lines split by \n; a
    leading 「原作：」 label is set apart), else a paragraph. At the bottom, a small "related" link only for unlocked cards. */
-function showYori(tag, fromPop, y) {
+function showYori(tag, fromPop, y, soil) {
   if (!fromPop) navTo({ v: 'yori', tag });
   const page = app.querySelector('#page'); S.panels = []; renderPanels();
   const E = S.yori || { entries: [], tags: {} };
   if (tag !== undefined) S.ytag = tag; tag = S.ytag || '';
+  if (soil !== undefined) S.ysoil = soil; soil = S.ysoil || '';   // where it was picked up: main story, quests, files, items
   const open = E.entries.filter(e => e.reveal <= S.progress), locked = E.entries.length - open.length;
   const used = Object.keys(E.tags).filter(k => open.some(e => e.tags.includes(k)));
-  const shown = open.filter(e => !tag || e.tags.includes(tag));
-  const tile = e => `<a href="#" class="yori-tile" data-y="${esc(e.id)}"><div class="yori-tt">${esc(e.title)}</div>${e.sub ? `<div class="yori-ts">${esc(e.sub)}</div>` : ''}
+  const soils = Object.keys(E.soils || {}).filter(k => open.some(e => e.soil === k));
+  const shown = open.filter(e => (!tag || e.tags.includes(tag)) && (!soil || e.soil === soil));
+  const tile = e => `<a href="#" class="yori-tile soil-${esc(e.soil || 'main')}" data-y="${esc(e.id)}"><div class="yori-tt">${esc(e.title)}</div>${e.sub ? `<div class="yori-ts">${esc(e.sub)}</div>` : ''}
     <div class="yori-tags">${e.tags.map(t => `<span>${esc(E.tags[t] || t)}</span>`).join('')}<span class="yori-at" title="${esc(S.acts[e.reveal] ? S.acts[e.reveal].short : '')}">${esc(e.at || (S.acts[e.reveal] ? S.acts[e.reveal].short : ''))}</span></div></a>`;
   const groups = arcGroups().map(g => ({ arc: g.arc, es: shown.filter(e => g.idx.includes(e.reveal)) })).filter(g => g.es.length);
   page.innerHTML = `<p><button id="back">${backLabel()}</button></p><h1 class="yori-h1">${T('yori')}</h1><p class="yori-intro">${esc(E.intro || '')}</p>` +
     (used.length > 1 ? `<div class="ctabs yori-filter"><button data-t="" class="${tag ? '' : 'on'}">${T('yoriAll')}</button>${used.map(k => `<button data-t="${esc(k)}" class="${tag === k ? 'on' : ''}">${esc(E.tags[k])}</button>`).join('')}</div>` : '') +
+    (soils.length > 1 ? `<div class="yori-soils" role="group" aria-label="${T('yoriSoil')}"><span>${T('yoriSoil')}</span>${soils.map(k => `<button data-s="${k}" aria-pressed="${soil === k}" class="soil-${k}${soil === k ? ' on' : ''}"><i></i>${esc(E.soils[k])}<small>${open.filter(e => e.soil === k && (!tag || e.tags.includes(tag))).length}</small></button>`).join('')}</div>` : '') +
     (groups.length ? groups.map(g => `<h2>${esc(g.arc)}</h2><div class="yori-grid">${g.es.map(tile).join('')}</div>`).join('') : `<p class="empty">${T('yoriNone')}</p>`) +
     (locked ? `<p class="yori-locked">${T('yoriLocked').replace('{n}', locked)}</p>` : '');
   page.querySelector('#back').onclick = goBack;
   page.querySelectorAll('.yori-filter button').forEach(b => b.onclick = () => { restate({ tag: b.dataset.t }); showYori(b.dataset.t, true); });
+  page.querySelectorAll('.yori-soils button').forEach(b => b.onclick = () => showYori(undefined, true, window.scrollY, soil === b.dataset.s ? '' : b.dataset.s));   // a second click clears it
   page.querySelectorAll('.yori-tile').forEach(a => a.onclick = ev => { ev.preventDefault(); showYoriCard(a.dataset.y); });
   window.scrollTo(0, y || 0);
 }
@@ -570,7 +574,7 @@ function showYoriCard(id, fromPop, y) {
     : `<p>${esc(t)}</p>`;
   const rel = e.related.map(r => E.entries.find(x => x.id === r)).filter(x => x && x.reveal <= S.progress);
   page.innerHTML = `<p class="pg-top"><button id="back">${backLabel()}</button>${shareBtn()}</p>
-    <article class="yori"><div class="yori-tags">${e.tags.map(t => `<span>${esc(E.tags[t] || t)}</span>`).join('')}</div>
+    <article class="yori soil-${esc(e.soil || 'main')}"><div class="yori-tags">${E.soils ? `<span class="yori-soil"><i></i>${esc(E.soils[e.soil] || '')}</span>` : ''}${e.tags.map(t => `<span>${esc(E.tags[t] || t)}</span>`).join('')}</div>
       <h1 class="yori-t">${esc(e.title)}</h1>${e.sub ? `<div class="yori-sub">${esc(e.sub)}</div>` : ''}
       <div class="yori-body">${e.body.map(block).join('')}</div>
       <p class="yori-src"><span class="yori-lab">${T('yoriSrc')}</span>${esc(e.source)}</p>

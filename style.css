@@ -342,6 +342,17 @@ h1.yori-t { font-size: 24px; margin: 6px 0 4px; }
 .yori-tags span { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
 .yori-tags .yori-at { margin-left: auto; border: none; padding: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 article.yori > .yori-tags { margin: 0 0 4px; }
+/* where a 寄り道 card was picked up (2026-12-25): bar colour = the filter row's swatch. The five stay apart (OKLab >= 11) under colour-blindness too */
+:root { --soil-main: #2e62be; --soil-comp: #891f40; --soil-side: #3a9c6d; --soil-char: #553780; --soil-item: #925f00; }
+:root[data-theme="dark"] { --soil-main: #8dbdeb; --soil-comp: #ce6283; --soil-side: #86e8b4; --soil-char: #a47ae6; --soil-item: #dea96a; }
+.soil-main { --soil: var(--soil-main); } .soil-comp { --soil: var(--soil-comp); } .soil-side { --soil: var(--soil-side); } .soil-char { --soil: var(--soil-char); } .soil-item { --soil: var(--soil-item); }
+.yori[class*="soil-"], .yori-tile[class*="soil-"], .yori-tile[class*="soil-"]:hover { border-left-color: var(--soil); }
+.yori-soils { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+.yori-soils button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 2px; border-color: var(--line); font-size: 13px; }
+.yori-soils button.on { border-color: var(--soil); box-shadow: inset 0 0 0 1px var(--soil); }
+.yori-soils i, .yori-soil i { width: 4px; height: 14px; border-radius: 2px; background: var(--soil); display: inline-block; }
+.yori-soils small { color: var(--muted); }
+.yori-tags .yori-soil { display: inline-flex; align-items: center; gap: 5px; border-color: transparent; padding-left: 0; }
 .yori-locked { color: var(--muted); font-size: 13px; margin: 6px 0 18px; }
 /* the small "read next" line under a card: quiet, never more than a line */
 .yori-rel { font-size: 13px; color: var(--muted); margin: -10px 6px 24px; }
