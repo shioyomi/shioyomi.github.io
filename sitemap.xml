@@ -85,6 +85,7 @@
   <url><loc>https://shioyomi.github.io/yorimichi/chinbushi/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/macbeth/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/shuyu/</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/ryoushou/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/towerclock/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/godfather/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/forty_winters/</loc></url>
@@ -97,6 +98,7 @@
   <url><loc>https://shioyomi.github.io/yorimichi/nocars/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/quijote/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/strozzi/</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/iel/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/elmo/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/winnerscurse/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/chacona/</loc></url>
@@ -128,6 +130,7 @@
   <url><loc>https://shioyomi.github.io/yorimichi/palm_figs/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/lahairoi/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/dasvidaniya/</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/kairo/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/kyuden/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/passkey/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/stargazer/</loc></url>
@@ -146,16 +149,20 @@
   <url><loc>https://shioyomi.github.io/yorimichi/elevator/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/sanu/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/shien/</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/sanshou/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/shingetsuko/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/mumei/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/kaigara/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/chaos/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/tianwen/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/tianmu/</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/kangetsu/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/suzakana/</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/hikou/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/seifu/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/heikai/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/kinno/</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/shunkou/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/fractal/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/kagezen/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/chobun/</loc></url>
@@ -176,7 +183,9 @@
   <url><loc>https://shioyomi.github.io/yorimichi/hakugyoku/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/meirei/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/chiin/</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/kikyoku/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/nanka/</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/tester/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/kyurenkan/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/kashoku/</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/kodan/</loc></url>
@@ -276,6 +285,7 @@
   <url><loc>https://shioyomi.github.io/yorimichi/chinbushi/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/macbeth/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/shuyu/zh.html</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/ryoushou/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/towerclock/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/godfather/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/forty_winters/zh.html</loc></url>
@@ -288,6 +298,7 @@
   <url><loc>https://shioyomi.github.io/yorimichi/nocars/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/quijote/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/strozzi/zh.html</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/iel/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/elmo/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/winnerscurse/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/chacona/zh.html</loc></url>
@@ -319,6 +330,7 @@
   <url><loc>https://shioyomi.github.io/yorimichi/palm_figs/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/lahairoi/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/dasvidaniya/zh.html</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/kairo/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/kyuden/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/passkey/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/stargazer/zh.html</loc></url>
@@ -337,16 +349,20 @@
   <url><loc>https://shioyomi.github.io/yorimichi/elevator/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/sanu/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/shien/zh.html</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/sanshou/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/shingetsuko/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/mumei/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/kaigara/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/chaos/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/tianwen/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/tianmu/zh.html</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/kangetsu/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/suzakana/zh.html</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/hikou/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/seifu/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/heikai/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/kinno/zh.html</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/shunkou/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/fractal/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/kagezen/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/chobun/zh.html</loc></url>
@@ -367,7 +383,9 @@
   <url><loc>https://shioyomi.github.io/yorimichi/hakugyoku/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/meirei/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/chiin/zh.html</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/kikyoku/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/nanka/zh.html</loc></url>
+  <url><loc>https://shioyomi.github.io/yorimichi/tester/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/kyurenkan/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/kashoku/zh.html</loc></url>
   <url><loc>https://shioyomi.github.io/yorimichi/kodan/zh.html</loc></url>
