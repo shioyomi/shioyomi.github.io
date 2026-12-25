@@ -569,7 +569,10 @@ function showYoriCard(id, fromPop, y) {
   const line = t => { const m = t.match(/^([^：:「」]{1,6})[：:](.*)$/s); return m ? `<span class="yori-lab">${esc(m[1])}</span>${esc(m[2])}` : esc(t); };
   const fig = t => { const [n, cap] = t.slice(5).split('|'); const svg = (e.figs || {})[n.trim()];
     return svg ? `<figure class="yori-fig">${svg}${cap ? `<figcaption>${esc(cap.trim())}</figcaption>` : ''}</figure>` : ''; };
-  const block = t => t.startsWith('!fig ') ? fig(t) : t.startsWith('## ') ? `<h3 class="yori-h">${esc(t.slice(3))}</h3>`
+  // "!say name|line\nline": the character's face and one bubble a line; the face is shown once per run
+  const say = (t, i) => { const k = t.indexOf('|'), n = t.slice(5, k).trim(), on = i && e.body[i - 1].startsWith(`!say ${n}|`);
+    return `<div class="yori-say${on ? ' on' : ''}">${on ? '' : `<img src="icons/${esc(e.faces[n])}" alt="${esc(n)}" title="${esc(n)}">`}<div>${t.slice(k + 1).split('\n').map(x => `<p>${esc(x)}</p>`).join('')}</div></div>`; };
+  const block = (t, i) => t.startsWith('!fig ') ? fig(t) : t.startsWith('!say ') ? say(t, i) : t.startsWith('## ') ? `<h3 class="yori-h">${esc(t.slice(3))}</h3>`
     : t.startsWith('> ') ? `<blockquote class="yori-q">${t.slice(2).split('\n').map(l => `<div>${line(l)}</div>`).join('')}</blockquote>`
     : `<p>${esc(t)}</p>`;
   const rel = e.related.map(r => E.entries.find(x => x.id === r)).filter(x => x && x.reveal <= S.progress);
@@ -577,7 +580,7 @@ function showYoriCard(id, fromPop, y) {
     <article class="yori soil-${esc(e.soil || 'main')}"><div class="yori-tags">${E.soils ? `<span class="yori-soil"><i></i>${esc(E.soils[e.soil] || '')}</span>` : ''}${e.tags.map(t => `<span>${esc(E.tags[t] || t)}</span>`).join('')}</div>
       <h1 class="yori-t">${esc(e.title)}</h1>${e.sub ? `<div class="yori-sub">${esc(e.sub)}</div>` : ''}
       <div class="yori-body">${e.body.map(block).join('')}</div>
-      <p class="yori-src"><span class="yori-lab">${T('yoriSrc')}</span>${esc(e.source)}</p>
+      <p class="yori-src"><span class="yori-lab">${T('yoriSrc')}</span>${esc(e.source)}</p>${e.voice ? `<p class="yori-src">${esc(e.voice)}</p>` : ''}
       <details class="yori-ev"><summary>${T('yoriEv')}</summary>${evChips(e.evidence, 'y')}</details></article>` +
     (rel.length ? `<p class="yori-rel">${T('yoriRel')}${rel.map(r => `<a href="#" data-y="${esc(r.id)}">${esc(r.title)}</a>`).join('、')}</p>` : '');
   page.querySelector('#back').onclick = goBack;
