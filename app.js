@@ -10,6 +10,7 @@ const UI = {
         line: '本文', ctx: '前後の文脈', jaFallback: '', fail: '読み込みに失敗しました', mt: '',
         ppl: '人物考察', pplTitle: '人物考察（この進度まで）', tabPlay: '主要人物', tabOther: 'その他の人物', bio: '人物の歩み（本文の整理）', anN: '考察', noAn: 'この人物の考察はまだありません。', back: '← 幕に戻る', backList: '← 人物一覧へ', backYori: '← 寄り道の一覧へ', backChar: '← 人物ページに戻る', backYorid: '← 寄り道に戻る', backEss: '← 章のことばへ', backRover: '← 漂泊者は何者かへ', spoil: 'この先は、現在の進度より後の内容を含む可能性があります（クリックで開く）', more: '推理を読む', charPage: '人物ページを開く', noChars: 'この進度ではまだ表示できる人物がいません。', since: ' から', loading: '読み込み中…', analysis: '考察', offMain: '本編では未登場（活動・地域任務など）', evN: '根拠を見る',
         ess: '章のことば', essTitle: '章のことば', essRead: '編者の読み', essHow: 'この読みについて', essSrc: '出典', essEv: '根拠の台詞', about: 'このサイトについて', yori: '寄り道', yoriEv: 'ゲームの中の根拠', yoriSrc: '出典', yoriAll: 'すべて', yoriSoil: '拾った場所', yoriNone: 'まだ読めるカードがありません。', yoriLocked: 'この先の物語に、あと {n} 枚あります。', yoriRel: 'あわせて読む：', top: 'ページの先頭へ',
+        fsz: '文字の大きさ', fszN: ['小', '標準', '大', '特大'],
         rov: '漂泊者は何者か', guess: '人物当て「誰そ彼」', rvRover: '漂泊者', rvLeader: '残星組織', rvIntroHint: '札の縁と透かしの印で、どちらの線かを示します。', rvLocked: 'この先の物語に、あと {n} 項目あります。', rvNone: 'この進度では、まだ並べられる項目がありません。', rvPopCards: 'この線がつなぐ札（浅い順）', rvLetGo: '強調を外す', share: '共有', copied: 'リンクをコピーしました', deepLocked: 'この内容は {a} までの物語に触れます。いまの進度ではまだ表示されません。', deepShow: 'この札だけ見る', rvSurface: '水面', rvSeabed: '海底',
         credit: '企画・監修：橘なるもの ／ 解析・執筆：Claude（Anthropic）。非公式のファンサイトです。ゲーム本文の著作権は Kuro Games に帰属します。' },
   zh: { site: '鳴潮 劇情解析', arc: '今州篇', intro: '依據遊戲文本引用的劇情解析。選擇遊戲進度後，只會顯示到該幕為止的內容。', where: '你玩到哪裡了？',
@@ -22,6 +23,7 @@ const UI = {
         line: '遊戲文本', ctx: '前後文', jaFallback: '（此句沒有官方中文對照，顯示日文原句）', fail: '載入失敗', mt: '說明文字為機器翻譯（日文版為原稿），遊戲台詞為官方中文版。',
         ppl: '人物考察', pplTitle: '人物考察（到目前進度）', tabPlay: '主要人物', tabOther: '其他人物', bio: '人物經歷（文本整理）', anN: '考察', noAn: '這個人物還沒有考察。', back: '← 回到劇情', backList: '← 回到人物一覽', backYori: '← 回到繞個路一覽', backChar: '← 回到人物頁', backYorid: '← 回到繞個路', backEss: '← 回到章之語', backRover: '← 回到漂泊者是誰', spoil: '以下內容可能含有目前進度之後的劇透（點擊展開）', more: '閱讀推理', charPage: '開啟人物頁面', noChars: '這個進度還沒有可以顯示的人物。', since: ' 起', loading: '載入中…', analysis: '考察', offMain: '主線未登場（活動、地區任務等）', evN: '查看根據',
         ess: '章之語', essTitle: '章之語', essRead: '編者的解讀', essHow: '關於這個解讀', essSrc: '出處', essEv: '依據的台詞', about: '關於本站', yori: '繞個路', yoriEv: '遊戲裡的依據', yoriSrc: '出處', yoriAll: '全部', yoriSoil: '在哪裡撿到的', yoriNone: '目前還沒有可以閱讀的卡片。', yoriLocked: '後面的劇情裡，還有 {n} 張。', yoriRel: '接著讀：', top: '回到頁首',
+        fsz: '文字大小', fszN: ['小', '標準', '大', '特大'],
         rov: '漂泊者是誰', guess: '猜人物「誰そ彼」', rvRover: '漂泊者', rvLeader: '殘星會', rvIntroHint: '卡片的邊色與浮水印，標出是哪一方的線。', rvLocked: '後面的劇情裡，還有 {n} 項。', rvNone: '這個進度還沒有可以排上的項目。', rvPopCards: '這條線串起的卡片（由淺到深）', rvLetGo: '取消強調', share: '分享', copied: '已複製連結', deepLocked: '這個內容涉及 {a} 為止的劇情，目前的進度還不會顯示。', deepShow: '只看這張卡', rvSurface: '水面', rvSeabed: '海底',
         credit: '企劃・監修：橘なるもの ／ 解析・撰寫：Claude（Anthropic）。非官方粉絲網站，遊戲文本版權屬於 Kuro Games。' } };
 const T = k => (UI[S.lang] || UI.ja)[k];
@@ -141,7 +143,7 @@ function fold() {
 function showStart() {
   let sel = S.progress ?? 0;
   const draw = () => {
-    document.title = '潮読み — ' + T('site');
+    document.title = '潮読み — ' + T('site'); document.documentElement.lang = S.lang === 'zh' ? 'zh-Hant' : 'ja';
     app.innerHTML = `<div class="start">
       <h1><span class="sitename">潮読み</span>${T('site')}</h1>
       <p>${T('intro')}</p>${T('mt') ? `<p class="hint">${T('mt')}</p>` : ''}
@@ -177,6 +179,7 @@ function render() {
       <a href="#" id="idx">${T('index')}</a>
       <a href="#" id="setp">${T('setp')}</a>
       <a href="about/${S.lang === 'zh' ? 'zh.html' : ''}">${T('about')}</a>
+      <div class="fsz"><span class="fl">${T('fsz')}</span><div role="group" aria-label="${T('fsz')}">${T('fszN').map((n, i) => `<button type="button" data-f="${i}" title="${n}" aria-label="${n}" aria-pressed="${String(i) === fontStep()}">${S.lang === 'zh' ? '字' : 'あ'}</button>`).join('')}</div></div>
       <div class="drawer-icons">
         ${S.langs.length > 1 ? `<button type="button" id="lng" class="ico lng" aria-label="${S.lang === 'zh' ? '日本語' : '中文'}" title="${S.lang === 'zh' ? '日本語' : '中文'}"><span${S.lang === 'zh' ? ' class="on"' : ''}>中</span><span${S.lang === 'zh' ? '' : ' class="on"'}>日</span></button>` : ''}
         <button type="button" id="thm" class="ico" role="switch" aria-checked="${starOn()}" aria-label="${T('star')}" title="${starLabel()}">${ICO_STAR}</button>
@@ -190,6 +193,7 @@ function render() {
   dr('setp', () => showStart());
   // the two icon buttons act in place and leave the drawer open (2026-12-18, user)
   app.querySelector('#thm').onclick = () => { setStar(!starOn()); const a = app.querySelector('#thm'); a.title = starLabel(); a.setAttribute('aria-checked', starOn()); };   // 星間飛行（2026-11-17）
+  app.querySelector('.fsz').onclick = e => { const b = e.target.closest('button'); if (b) setFontStep(b.dataset.f); };   // 文字の大きさ（2026-12-26）
   dr('ppl', () => showCharList());
   dr('ess', () => showEssays());
   dr('yori', () => showYori());
@@ -205,6 +209,27 @@ function render() {
   };
   setView('act'); renderAct(); renderPanels();
 }
+/* text size (2026-12-26, user): four joined buttons, one press picks a step: 0 = the old size, 1 = default, 2 large, 3 very large.
+   The sizes are the --fmin/--fadd/--fmul variables in style.css; the line being read stays where it is. */
+const fontStep = () => document.documentElement.dataset.fs || '1';
+function setFontStep(f) {
+  const line = [...document.querySelectorAll('#page p, #page h1, #page h2, #page li, #page .t')].find(n => n.getBoundingClientRect().bottom > 60), y = line ? line.getBoundingClientRect().top : 0;
+  document.documentElement.dataset.fs = f; try { localStorage.setItem('wuwa-fs', f); } catch (e) {}
+  app.querySelectorAll('.fsz button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+  document.documentElement.style.setProperty('--hh', app.querySelector('header').offsetHeight + 'px');
+  if (line) scrollBy(0, line.getBoundingClientRect().top - y);
+}
+/* names cut in stone: headings, arc names and menu entries written only with characters the stone font has get class "st"
+   (the font holds just these; adding one = notes/work/font/stone_more.py, then this list) */
+const STONE = new Set('「」かこそてとのはばみりイオシタナニネハユラリロンー之人今何個塔夢寄察州引当彼拉新是汐泊洛海漂潮物猜章篇索繞考者聯語読誰路道那邦黎  　');
+function markStone() {
+  app.querySelectorAll('.page h1, .page h2, .start summary, .arcbtn, #drawer a').forEach(e => {
+    const s = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').replace('🔒', '').trim(), k = !!s && [...s].every(c => STONE.has(c));
+    if (e.classList.contains('st') !== k) e.classList.toggle('st', k);
+  });
+}
+let stoneQ = 0;
+new MutationObserver(() => { if (!stoneQ) stoneQ = requestAnimationFrame(() => { stoneQ = 0; markStone(); }); }).observe(app, { childList: true, subtree: true });
 /* side menu (☰) */
 function openDrawer() { app.querySelector('#drawer').hidden = false; app.querySelector('#drawer-bg').hidden = false; app.querySelector('#hamb').setAttribute('aria-expanded', 'true'); }
 function closeDrawer() { const d = app.querySelector('#drawer'); if (!d) return; d.hidden = true; app.querySelector('#drawer-bg').hidden = true; app.querySelector('#hamb').setAttribute('aria-expanded', 'false'); }

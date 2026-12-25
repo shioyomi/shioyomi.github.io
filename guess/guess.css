@@ -112,3 +112,8 @@ main:has(.stats) { max-width: 680px; }
 .shot-in .mu { margin: .8em 0 .2em; }
 .shot-b { margin: .4em 0 0; }
 .shot-b .big { margin: 4px 3px; padding: 8px 16px; font-size: 15px; }
+/* 見出しの字体は本站と同じ（2026-12-26、notes/work/font/README.md） */
+:root { --hd: "Shioyomi", "Shioyomi TC", "Yu Gothic UI", sans-serif; }
+:root:lang(zh-Hant) { --hd: "Shioyomi TC", "Shioyomi", "Microsoft JhengHei", sans-serif; }
+h1, .q, .gn, .tv h3, .stats h3 { font-family: var(--hd); font-weight: 400; font-synthesis: none; letter-spacing: .04em; }
+h1, .gn { font-feature-settings: "ss01"; }
