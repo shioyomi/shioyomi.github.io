@@ -316,11 +316,10 @@ details.evfold > summary:hover { color: var(--gold); }
 .yori-t { font-size: 22px; margin: 0 0 4px; font-weight: 600; letter-spacing: .03em; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif TC", serif; }
 .yori-sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
 .yori-body p { margin: 0 0 12px; line-height: 1.9; }
-.yori-say { position: relative; margin: 0 0 8px; padding-left: 58px; min-height: 46px; }   /* a character explains: face once per run, one bubble a line */
-.yori-say.on { min-height: 0; }
-.yori-say img { position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: var(--acc-bg); }
-.yori-say p { width: fit-content; max-width: 100%; margin: 0 0 8px; padding: 8px 14px; line-height: 1.8; background: var(--acc-bg); border-radius: 14px; }
-.yori-say:not(.on) p:first-child { border-top-left-radius: 3px; }
+.yori-say { margin: 0 0 8px; }   /* a character explains: the face stands beside the first bubble only, the rest use the whole width (user, 2026-12-25) */
+.yori-say img { float: left; width: 46px; height: 46px; margin: 0 10px 8px 0; border-radius: 50%; object-fit: cover; background: var(--acc-bg); }
+.yori-say p { clear: left; width: fit-content; max-width: 100%; margin: 0 0 8px; padding: 8px 14px; line-height: 1.8; background: var(--acc-bg); border-radius: 14px; }
+.yori-say:not(.on) p:first-child { clear: none; overflow: hidden; border-top-left-radius: 3px; }   /* overflow: its own block, so it sits beside the float */
 .yori-h { font-size: 15px; font-weight: 600; color: var(--acc); margin: 24px 0 10px; }
 .yori-q { margin: 4px 0 14px; padding: 10px 14px; border-left: 3px solid var(--line); border-radius: 0 8px 8px 0; background: rgba(127, 127, 127, .08); font-size: 14px; line-height: 1.8; }
 .yori-q div + div { margin-top: 6px; }
