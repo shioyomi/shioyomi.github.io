@@ -571,7 +571,7 @@ function showYoriCard(id, fromPop, y) {
     return svg ? `<figure class="yori-fig">${svg}${cap ? `<figcaption>${esc(cap.trim())}</figcaption>` : ''}</figure>` : ''; };
   // "!say name|line\nline": the character's face and one bubble a line; the face is shown once per run
   const say = (t, i) => { const k = t.indexOf('|'), n = t.slice(5, k).trim(), on = i && e.body[i - 1].startsWith(`!say ${n}|`);
-    return `<div class="yori-say${on ? ' on' : ''}">${on ? '' : `<img src="icons/${esc(e.faces[n])}" alt="${esc(n)}" title="${esc(n)}">`}<div>${t.slice(k + 1).split('\n').map(x => `<p>${esc(x)}</p>`).join('')}</div></div>`; };
+    return `<div class="yori-say">${t.slice(k + 1).split('\n').map((x, j) => on || j ? `<p>${esc(x)}</p>` : `<p class="face"><img src="icons/${esc(e.faces[n])}" alt="${esc(n)}" title="${esc(n)}"><span>${esc(x)}</span></p>`).join('')}</div>`; };
   const block = (t, i) => t.startsWith('!fig ') ? fig(t) : t.startsWith('!say ') ? say(t, i) : t.startsWith('## ') ? `<h3 class="yori-h">${esc(t.slice(3))}</h3>`
     : t.startsWith('> ') ? `<blockquote class="yori-q">${t.slice(2).split('\n').map(l => `<div>${line(l)}</div>`).join('')}</blockquote>`
     : `<p>${esc(t)}</p>`;
