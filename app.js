@@ -3,7 +3,7 @@ const UI = {
   ja: { site: '鳴潮 物語解析', arc: '今州篇', intro: '本文の引用に基づく解析です。進度を選ぶと、その幕までの内容だけが表示されます。', where: 'どこまでプレイ済みですか',
         lang: '言語', read: 'この進度で読む', later: '進度は後からヘッダーで変更できます', index: '索引', setp: '進度を変更', locked: '未プレイの幕（クリックで進度を更新）',
         played: 'はプレイ済みですか？', playedHint: '進度を更新すると、この幕までの内容（解析・人物・謎の進展）が表示されます。', notyet: 'まだ', update: 'プレイ済み、進度を更新',
-        noContent: 'この幕の解析はまだ書かれていません。', newM: 'この幕で生まれた謎', advM: '進展した謎', sheet: 'この幕を読む', movedM: 'この幕で動いた謎', thisAct: 'この幕', chars: '登場人物', hl: '注目ポイント', facts: 'この幕で分かったこと', seeChar: '人物ファイルで詳しく', menu: 'メニュー', xan: '人物ファイルの考察', goAn: '人物ページのこの考察へ', star: '星間飛行', first: '初登場',
+        noContent: 'この幕の解析はまだ書かれていません。', newM: 'この幕で生まれた謎', advM: '進展した謎', sheet: 'この幕を読む', screen: '画面から読む', movedM: 'この幕で動いた謎', thisAct: 'この幕', chars: '登場人物', hl: '注目ポイント', facts: 'この幕で分かったこと', seeChar: '人物ファイルで詳しく', menu: 'メニュー', xan: '人物ファイルの考察', goAn: '人物ページのこの考察へ', star: '星間飛行', first: '初登場',
         next: '次の幕へ', nextLocked: '次の幕', gateHint: 'プレイ済みなら進度を更新', end: 'ここまで（続きは準備中）', closeAll: 'すべて閉じる', close: '閉じる',
         mys: '謎', mysRec: '謎の記録', notYet: 'この進度ではまだ表示できません。', profile: '人物紹介', curAct: '（現在の幕まで）', noProfile: 'この進度ではまだ紹介がありません。',
         idxTitle: '索引（この進度まで）', resolved: '解決', ongoing: '継続中', openedAt: ' で提示', clues: '手がかり', unit: '件', none: 'まだありません。', people: '人物', firstAt: ' で初登場',
@@ -16,7 +16,7 @@ const UI = {
   zh: { site: '鳴潮 劇情解析', arc: '今州篇', intro: '依據遊戲文本引用的劇情解析。選擇遊戲進度後，只會顯示到該幕為止的內容。', where: '你玩到哪裡了？',
         lang: '語言', read: '以這個進度閱讀', later: '之後可以在上方變更進度', index: '索引', setp: '變更進度', locked: '尚未遊玩的幕（點擊以更新進度）',
         played: '已經玩過了嗎？', playedHint: '更新進度後，會顯示到這一幕為止的內容（解析、人物、謎題進展）。', notyet: '還沒', update: '玩過了，更新進度',
-        noContent: '這一幕的解析還沒寫好。', newM: '這一幕出現的謎', advM: '有進展的謎', sheet: '讀這一幕', movedM: '這一幕動了的謎', thisAct: '這一幕', chars: '登場人物', hl: '注目要點', facts: '這一幕確認的事', seeChar: '詳見人物檔案', menu: '選單', xan: '人物檔案的考察', goAn: '前往人物頁的這段考察', star: '星際航行', first: '初登場',
+        noContent: '這一幕的解析還沒寫好。', newM: '這一幕出現的謎', advM: '有進展的謎', sheet: '讀這一幕', screen: '從畫面讀', movedM: '這一幕動了的謎', thisAct: '這一幕', chars: '登場人物', hl: '注目要點', facts: '這一幕確認的事', seeChar: '詳見人物檔案', menu: '選單', xan: '人物檔案的考察', goAn: '前往人物頁的這段考察', star: '星際航行', first: '初登場',
         next: '下一幕', nextLocked: '下一幕', gateHint: '玩過的話請更新進度', end: '到此為止（後續準備中）', closeAll: '全部關閉', close: '關閉',
         mys: '謎', mysRec: '謎題紀錄', notYet: '這個進度還不能顯示。', profile: '人物介紹', curAct: '（到目前這一幕）', noProfile: '這個進度還沒有介紹。',
         idxTitle: '索引（到目前進度）', resolved: '已解開', ongoing: '進行中', openedAt: ' 提出', clues: '線索', unit: ' 條', none: '還沒有。', people: '人物', firstAt: ' 初登場',
@@ -314,8 +314,10 @@ function renderAct() {
   const opens = b.mysteries.filter(m => m.action === 'open'), advs = b.mysteries.filter(m => m.action !== 'open');
   const mtitle = m => m.title || (S.fold.M[m.id] ? S.fold.M[m.id].title : m.id);
   // the act sheet (three layers): "## heading〔強推論〕" shows the layer's confidence as a badge after the heading
-  const sh = b.sheet, shpara = p => { const m = p.match(/^## (.*?)〔(本文確定|強推論|推測)〕$/); return m ? `<h4>${rich(m[1], sh.evidence)}${badge(m[2])}</h4>` : para(p, sh.evidence); };
-  const shfig = j => (sh.figs || []).filter(f => f.after === j).map(f => { const cap = f[S.lang] || ''; return `<figure class="rfig${f.svg ? ' dia' : ''}">${f.svg ? f.svg[S.lang] || f.svg.ja : `<img src="${esc(f.src)}" alt="${esc(cap)}" loading="lazy">`}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`; }).join('');
+  const sh = b.sheet, shpara = (p, evs) => { const m = p.match(/^## (.*?)〔(本文確定|強推論|推測)〕$/); return m ? `<h4>${rich(m[1], evs)}${badge(m[2])}</h4>` : para(p, evs); };
+  const shfig = (figs, j) => (figs || []).filter(f => f.after === j).map(f => { const cap = f[S.lang] || ''; return `<figure class="rfig${f.svg ? ' dia' : ''}">${f.svg ? f.svg[S.lang] || f.svg.ja : `<img src="${esc(f.src)}" alt="${esc(cap)}" loading="lazy">`}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`; }).join('');
+  // one essay box: the act sheet, and the optional 画面から読む (2026-12-27) whose argument stands on its pictures
+  const essay = (o, label, key) => o ? `<h2>${T(label)}</h2><div class="sheet"><div class="sh-t">${badge(o.confidence)}${esc(o.title)}</div><p class="sh-s">${rich(o.summary, o.evidence)}</p>${o.paragraphs.map((p, j) => shpara(p, o.evidence) + shfig(o.figs, j)).join('')}${reg(key, o.evidence)}</div>` : '';
   const mcard = (m, k) => `<div class="card click mcard" data-m="${esc(m.id)}"><div class="t"><span class="tag ${m.action}">${ACT_LABEL[S.lang][m.action]}</span>${esc(mtitle(m))}</div>${m.action === 'open' ? `<div class="q">${esc(m.question)}</div>` : ''}<div class="n">${esc(m.note)}</div>${reg('m' + k, m.evidence)}</div>`;
   page.innerHTML = `
     <h1>${esc(a.title)}</h1><div class="sub">${esc(a.chapter)} ${esc(a.act)}</div>
@@ -323,7 +325,8 @@ function renderAct() {
     ${b.key ? `<div class="actkey">${esc(b.key)}</div>` : ''}
     <div class="syn">${b.synopsis.map(s => `<p>${esc(s)}</p>`).join('')}</div>
     ${sh ? `<h2>${T('movedM')}</h2><div class="mchips">${b.mysteries.map(m => `<button class="mchip" data-m="${esc(m.id)}"><span class="tag ${m.action}">${ACT_LABEL[S.lang][m.action]}</span>${esc(mtitle(m))}</button>`).join('')}</div>
-      <h2>${T('sheet')}</h2><div class="sheet"><div class="sh-t">${badge(sh.confidence)}${esc(sh.title)}</div><p class="sh-s">${rich(sh.summary, sh.evidence)}</p>${sh.paragraphs.map((p, j) => shpara(p) + shfig(j)).join('')}${reg('s', sh.evidence)}</div>` : ''}
+      ${essay(sh, 'sheet', 's')}` : ''}
+    ${essay(b.screen, 'screen', 'v')}
     ${!sh && opens.length ? `<h2>${T('newM')}</h2>${opens.map((m, k) => mcard(m, 'o' + k)).join('')}` : ''}
     ${!sh && advs.length ? `<h2>${T('advM')}</h2>${advs.map((m, k) => mcard(m, 'a' + k)).join('')}` : ''}
     ${!sh && (b.facts || []).length ? `<h2>${T('facts')}</h2><ul class="facts">${b.facts.map((f, k) => `<li><span>${esc(f.text)}</span>${reg('f' + k, f.evidence)}</li>`).join('')}</ul>` : ''}
